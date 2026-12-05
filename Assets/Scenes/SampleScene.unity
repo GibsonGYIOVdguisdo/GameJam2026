@@ -127,11 +127,19 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1082431700090271753, guid: 6c4d025f7cfa84371b946fd4062d48a9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1382782348239096657, guid: 6c4d025f7cfa84371b946fd4062d48a9, type: 3}
       propertyPath: m_Name
       value: player
       objectReference: {fileID: 0}
     - target: {fileID: 3196541281232031076, guid: 6c4d025f7cfa84371b946fd4062d48a9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3242307061181444154, guid: 6c4d025f7cfa84371b946fd4062d48a9, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
@@ -228,6 +236,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1382782348239096657, guid: 6c4d025f7cfa84371b946fd4062d48a9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1183098273}
+    - targetCorrespondingSourceObject: {fileID: 1382782348239096657, guid: 6c4d025f7cfa84371b946fd4062d48a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1183098274}
   m_SourcePrefab: {fileID: 100100000, guid: 6c4d025f7cfa84371b946fd4062d48a9, type: 3}
 --- !u!1 &519420028
 GameObject:
@@ -534,8 +545,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.03, y: 0.36}
-  m_Size: {x: 0.5, y: 0.73}
+  m_Offset: {x: 0, y: 0.36}
+  m_Size: {x: 0.41, y: 0.73}
   m_Direction: 0
 --- !u!50 &1183098270
 Rigidbody2D:
@@ -579,9 +590,21 @@ MonoBehaviour:
   moveSpeed: 8
   acceleration: 60
   deceleration: 80
-  airAcceleration: 15
-  airDeceleration: 15
+  airAcceleration: 30
+  airDeceleration: 25
   jumpForce: 180
+--- !u!114 &1183098274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1183098268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d44c9cae89122fe49b0545fc82b9c98f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterHandler
 --- !u!1 &1775876339
 GameObject:
   m_ObjectHideFlags: 0
