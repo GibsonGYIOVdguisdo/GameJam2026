@@ -52,11 +52,11 @@ public class SPUMMoveAnimationHandler: MonoBehaviour
 
     void HandleCharacterFlips()
     {
-        if (rb.linearVelocityX > 0.1f)
+        if (rb.linearVelocityX > 1f)
         {
             transform.localScale = new Vector3(-normalXScale, transform.localScale.y, transform.localScale.z);
         }
-        else if (rb.linearVelocityX < -0.1f)
+        else if (rb.linearVelocityX < -1f)
         {
             transform.localScale = new Vector3(normalXScale, transform.localScale.y, transform.localScale.z);
         }
