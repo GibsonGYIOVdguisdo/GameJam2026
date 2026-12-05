@@ -1,9 +1,16 @@
 fileFormatVersion: 2
 guid: 0eaf7b71846e86d4a95bb1ad941e98b5
+AssetOrigin:
+  serializedVersion: 1
+  productId: 320917
+  packageName: "Free 2D Platformer Tilemap Pack \u2013 Dungeon Theme"
+  packageVersion: 1.0
+  assetPath: Assets/2D Dungeon Tilemap/2D Dungeon Tileset/Dungeon Tilemap.png
+  uploadId: 777053
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
-  serializedVersion: 12
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -37,9 +44,9 @@ TextureImporter:
     filterMode: 0
     aniso: 1
     mipBias: 0
-    wrapU: 1
-    wrapV: 1
-    wrapW: 1
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
@@ -67,7 +74,7 @@ TextureImporter:
   swizzle: 50462976
   cookieLightType: 0
   platformSettings:
-  - serializedVersion: 3
+  - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -80,7 +87,7 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
+  - serializedVersion: 4
     buildTarget: Standalone
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -93,7 +100,7 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
+  - serializedVersion: 4
     buildTarget: Android
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -106,8 +113,21 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
-    buildTarget: Windows Store Apps
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -131,8 +151,9 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -152,8 +173,9 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -173,8 +195,9 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -194,8 +217,9 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -215,8 +239,9 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -236,8 +261,9 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -257,8 +283,9 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -278,8 +305,9 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -299,8 +327,9 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -320,8 +349,9 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -336,13 +366,14 @@ TextureImporter:
       name: Dungeon Tilemap_10
       rect:
         serializedVersion: 2
-        x: 128
-        y: 1536
+        x: 1536
+        y: 1664
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -357,13 +388,14 @@ TextureImporter:
       name: Dungeon Tilemap_11
       rect:
         serializedVersion: 2
-        x: 256
+        x: 128
         y: 1536
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -378,13 +410,14 @@ TextureImporter:
       name: Dungeon Tilemap_12
       rect:
         serializedVersion: 2
-        x: 384
+        x: 256
         y: 1536
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -399,13 +432,14 @@ TextureImporter:
       name: Dungeon Tilemap_13
       rect:
         serializedVersion: 2
-        x: 512
+        x: 384
         y: 1536
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -420,13 +454,14 @@ TextureImporter:
       name: Dungeon Tilemap_14
       rect:
         serializedVersion: 2
-        x: 640
+        x: 512
         y: 1536
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -441,13 +476,14 @@ TextureImporter:
       name: Dungeon Tilemap_15
       rect:
         serializedVersion: 2
-        x: 768
+        x: 640
         y: 1536
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -462,13 +498,14 @@ TextureImporter:
       name: Dungeon Tilemap_16
       rect:
         serializedVersion: 2
-        x: 896
+        x: 768
         y: 1536
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -483,13 +520,14 @@ TextureImporter:
       name: Dungeon Tilemap_17
       rect:
         serializedVersion: 2
-        x: 1024
+        x: 896
         y: 1536
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -504,13 +542,14 @@ TextureImporter:
       name: Dungeon Tilemap_18
       rect:
         serializedVersion: 2
-        x: 1152
+        x: 1024
         y: 1536
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -525,13 +564,14 @@ TextureImporter:
       name: Dungeon Tilemap_19
       rect:
         serializedVersion: 2
-        x: 1280
+        x: 1152
         y: 1536
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -546,13 +586,14 @@ TextureImporter:
       name: Dungeon Tilemap_20
       rect:
         serializedVersion: 2
-        x: 1408
+        x: 1280
         y: 1536
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -567,13 +608,14 @@ TextureImporter:
       name: Dungeon Tilemap_21
       rect:
         serializedVersion: 2
-        x: 1536
+        x: 1408
         y: 1536
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -588,13 +630,14 @@ TextureImporter:
       name: Dungeon Tilemap_22
       rect:
         serializedVersion: 2
-        x: 1664
+        x: 1536
         y: 1536
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -609,13 +652,14 @@ TextureImporter:
       name: Dungeon Tilemap_23
       rect:
         serializedVersion: 2
-        x: 1792
+        x: 1664
         y: 1536
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -630,13 +674,14 @@ TextureImporter:
       name: Dungeon Tilemap_24
       rect:
         serializedVersion: 2
-        x: 128
-        y: 1408
+        x: 1792
+        y: 1536
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -651,13 +696,14 @@ TextureImporter:
       name: Dungeon Tilemap_25
       rect:
         serializedVersion: 2
-        x: 256
+        x: 128
         y: 1408
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -677,8 +723,9 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -698,8 +745,9 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -719,8 +767,9 @@ TextureImporter:
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -735,13 +784,14 @@ TextureImporter:
       name: Dungeon Tilemap_29
       rect:
         serializedVersion: 2
-        x: 768
+        x: 1408
         y: 1408
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -756,13 +806,14 @@ TextureImporter:
       name: Dungeon Tilemap_30
       rect:
         serializedVersion: 2
-        x: 896
+        x: 1792
         y: 1408
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -777,13 +828,14 @@ TextureImporter:
       name: Dungeon Tilemap_31
       rect:
         serializedVersion: 2
-        x: 1024
-        y: 1408
+        x: 128
+        y: 1280
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -798,13 +850,14 @@ TextureImporter:
       name: Dungeon Tilemap_32
       rect:
         serializedVersion: 2
-        x: 1152
-        y: 1408
+        x: 384
+        y: 1280
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -819,13 +872,14 @@ TextureImporter:
       name: Dungeon Tilemap_33
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 1408
+        x: 512
+        y: 1280
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -840,13 +894,14 @@ TextureImporter:
       name: Dungeon Tilemap_34
       rect:
         serializedVersion: 2
-        x: 1408
-        y: 1408
+        x: 640
+        y: 1280
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -861,13 +916,14 @@ TextureImporter:
       name: Dungeon Tilemap_35
       rect:
         serializedVersion: 2
-        x: 1536
-        y: 1408
+        x: 1024
+        y: 1280
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -882,13 +938,14 @@ TextureImporter:
       name: Dungeon Tilemap_36
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 1408
+        x: 1152
+        y: 1280
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -903,13 +960,14 @@ TextureImporter:
       name: Dungeon Tilemap_37
       rect:
         serializedVersion: 2
-        x: 1792
-        y: 1408
+        x: 1280
+        y: 1280
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -924,13 +982,14 @@ TextureImporter:
       name: Dungeon Tilemap_38
       rect:
         serializedVersion: 2
-        x: 128
+        x: 1408
         y: 1280
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -945,13 +1004,14 @@ TextureImporter:
       name: Dungeon Tilemap_39
       rect:
         serializedVersion: 2
-        x: 256
+        x: 1536
         y: 1280
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -966,13 +1026,14 @@ TextureImporter:
       name: Dungeon Tilemap_40
       rect:
         serializedVersion: 2
-        x: 384
+        x: 1664
         y: 1280
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -987,13 +1048,14 @@ TextureImporter:
       name: Dungeon Tilemap_41
       rect:
         serializedVersion: 2
-        x: 512
+        x: 1792
         y: 1280
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1008,13 +1070,14 @@ TextureImporter:
       name: Dungeon Tilemap_42
       rect:
         serializedVersion: 2
-        x: 640
-        y: 1280
+        x: 128
+        y: 1152
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1029,13 +1092,14 @@ TextureImporter:
       name: Dungeon Tilemap_43
       rect:
         serializedVersion: 2
-        x: 768
-        y: 1280
+        x: 256
+        y: 1152
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1050,13 +1114,14 @@ TextureImporter:
       name: Dungeon Tilemap_44
       rect:
         serializedVersion: 2
-        x: 896
-        y: 1280
+        x: 384
+        y: 1152
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1071,13 +1136,14 @@ TextureImporter:
       name: Dungeon Tilemap_45
       rect:
         serializedVersion: 2
-        x: 1024
-        y: 1280
+        x: 512
+        y: 1152
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1092,13 +1158,14 @@ TextureImporter:
       name: Dungeon Tilemap_46
       rect:
         serializedVersion: 2
-        x: 1152
-        y: 1280
+        x: 640
+        y: 1152
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1113,13 +1180,14 @@ TextureImporter:
       name: Dungeon Tilemap_47
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 1280
+        x: 768
+        y: 1152
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1134,13 +1202,14 @@ TextureImporter:
       name: Dungeon Tilemap_48
       rect:
         serializedVersion: 2
-        x: 1408
-        y: 1280
+        x: 1024
+        y: 1152
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1155,13 +1224,14 @@ TextureImporter:
       name: Dungeon Tilemap_49
       rect:
         serializedVersion: 2
-        x: 1536
-        y: 1280
+        x: 1152
+        y: 1152
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1176,13 +1246,14 @@ TextureImporter:
       name: Dungeon Tilemap_50
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 1280
+        x: 1280
+        y: 1152
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1197,13 +1268,14 @@ TextureImporter:
       name: Dungeon Tilemap_51
       rect:
         serializedVersion: 2
-        x: 1792
-        y: 1280
+        x: 1408
+        y: 1152
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1218,13 +1290,14 @@ TextureImporter:
       name: Dungeon Tilemap_52
       rect:
         serializedVersion: 2
-        x: 128
+        x: 1536
         y: 1152
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1239,13 +1312,14 @@ TextureImporter:
       name: Dungeon Tilemap_53
       rect:
         serializedVersion: 2
-        x: 256
+        x: 1792
         y: 1152
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1260,13 +1334,14 @@ TextureImporter:
       name: Dungeon Tilemap_54
       rect:
         serializedVersion: 2
-        x: 384
-        y: 1152
+        x: 768
+        y: 1024
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1281,13 +1356,14 @@ TextureImporter:
       name: Dungeon Tilemap_55
       rect:
         serializedVersion: 2
-        x: 512
-        y: 1152
+        x: 896
+        y: 1024
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1302,13 +1378,14 @@ TextureImporter:
       name: Dungeon Tilemap_56
       rect:
         serializedVersion: 2
-        x: 640
-        y: 1152
+        x: 1024
+        y: 1024
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1323,13 +1400,14 @@ TextureImporter:
       name: Dungeon Tilemap_57
       rect:
         serializedVersion: 2
-        x: 768
-        y: 1152
+        x: 1152
+        y: 1024
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1344,13 +1422,14 @@ TextureImporter:
       name: Dungeon Tilemap_58
       rect:
         serializedVersion: 2
-        x: 896
-        y: 1152
+        x: 1280
+        y: 1024
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1365,13 +1444,14 @@ TextureImporter:
       name: Dungeon Tilemap_59
       rect:
         serializedVersion: 2
-        x: 1024
-        y: 1152
+        x: 1408
+        y: 1024
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1386,13 +1466,14 @@ TextureImporter:
       name: Dungeon Tilemap_60
       rect:
         serializedVersion: 2
-        x: 1152
-        y: 1152
+        x: 1536
+        y: 1024
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1407,13 +1488,14 @@ TextureImporter:
       name: Dungeon Tilemap_61
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 1152
+        x: 1792
+        y: 1024
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1428,13 +1510,14 @@ TextureImporter:
       name: Dungeon Tilemap_62
       rect:
         serializedVersion: 2
-        x: 1408
-        y: 1152
+        x: 256
+        y: 896
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1449,13 +1532,14 @@ TextureImporter:
       name: Dungeon Tilemap_63
       rect:
         serializedVersion: 2
-        x: 1536
-        y: 1152
+        x: 384
+        y: 896
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1470,13 +1554,14 @@ TextureImporter:
       name: Dungeon Tilemap_64
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 1152
+        x: 512
+        y: 896
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1491,13 +1576,14 @@ TextureImporter:
       name: Dungeon Tilemap_65
       rect:
         serializedVersion: 2
-        x: 1792
-        y: 1152
+        x: 640
+        y: 896
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1512,13 +1598,14 @@ TextureImporter:
       name: Dungeon Tilemap_66
       rect:
         serializedVersion: 2
-        x: 256
-        y: 1024
+        x: 768
+        y: 896
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1533,13 +1620,14 @@ TextureImporter:
       name: Dungeon Tilemap_67
       rect:
         serializedVersion: 2
-        x: 384
-        y: 1024
+        x: 896
+        y: 896
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1554,13 +1642,14 @@ TextureImporter:
       name: Dungeon Tilemap_68
       rect:
         serializedVersion: 2
-        x: 512
-        y: 1024
+        x: 1024
+        y: 896
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1575,13 +1664,14 @@ TextureImporter:
       name: Dungeon Tilemap_69
       rect:
         serializedVersion: 2
-        x: 640
-        y: 1024
+        x: 1152
+        y: 896
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1596,13 +1686,14 @@ TextureImporter:
       name: Dungeon Tilemap_70
       rect:
         serializedVersion: 2
-        x: 768
-        y: 1024
+        x: 1280
+        y: 896
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1617,13 +1708,14 @@ TextureImporter:
       name: Dungeon Tilemap_71
       rect:
         serializedVersion: 2
-        x: 896
-        y: 1024
+        x: 1408
+        y: 896
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1638,13 +1730,14 @@ TextureImporter:
       name: Dungeon Tilemap_72
       rect:
         serializedVersion: 2
-        x: 1024
-        y: 1024
+        x: 1536
+        y: 896
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1659,13 +1752,14 @@ TextureImporter:
       name: Dungeon Tilemap_73
       rect:
         serializedVersion: 2
-        x: 1152
-        y: 1024
+        x: 1664
+        y: 896
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1680,13 +1774,14 @@ TextureImporter:
       name: Dungeon Tilemap_74
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 1024
+        x: 1792
+        y: 896
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1701,13 +1796,14 @@ TextureImporter:
       name: Dungeon Tilemap_75
       rect:
         serializedVersion: 2
-        x: 1408
-        y: 1024
+        x: 512
+        y: 768
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1722,13 +1818,14 @@ TextureImporter:
       name: Dungeon Tilemap_76
       rect:
         serializedVersion: 2
-        x: 1536
-        y: 1024
+        x: 640
+        y: 768
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1743,13 +1840,14 @@ TextureImporter:
       name: Dungeon Tilemap_77
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 1024
+        x: 768
+        y: 768
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1764,13 +1862,14 @@ TextureImporter:
       name: Dungeon Tilemap_78
       rect:
         serializedVersion: 2
-        x: 1792
-        y: 1024
+        x: 896
+        y: 768
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1785,13 +1884,14 @@ TextureImporter:
       name: Dungeon Tilemap_79
       rect:
         serializedVersion: 2
-        x: 128
-        y: 896
+        x: 1024
+        y: 768
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1806,13 +1906,14 @@ TextureImporter:
       name: Dungeon Tilemap_80
       rect:
         serializedVersion: 2
-        x: 256
-        y: 896
+        x: 1152
+        y: 768
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1827,13 +1928,14 @@ TextureImporter:
       name: Dungeon Tilemap_81
       rect:
         serializedVersion: 2
-        x: 384
-        y: 896
+        x: 1280
+        y: 768
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1849,12 +1951,13 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 512
-        y: 896
+        y: 640
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1870,12 +1973,13 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 640
-        y: 896
+        y: 640
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1891,12 +1995,13 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 768
-        y: 896
+        y: 640
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1912,12 +2017,13 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 896
-        y: 896
+        y: 640
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1933,12 +2039,13 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1024
-        y: 896
+        y: 640
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1954,12 +2061,13 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1152
-        y: 896
+        y: 640
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1975,12 +2083,13 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1280
-        y: 896
+        y: 640
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1996,12 +2105,13 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1408
-        y: 896
+        y: 640
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2017,12 +2127,13 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1536
-        y: 896
+        y: 640
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2038,12 +2149,13 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1664
-        y: 896
+        y: 640
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2059,12 +2171,13 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1792
-        y: 896
+        y: 640
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2079,13 +2192,14 @@ TextureImporter:
       name: Dungeon Tilemap_93
       rect:
         serializedVersion: 2
-        x: 128
-        y: 768
+        x: 512
+        y: 512
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2100,13 +2214,14 @@ TextureImporter:
       name: Dungeon Tilemap_94
       rect:
         serializedVersion: 2
-        x: 256
-        y: 768
+        x: 640
+        y: 512
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2121,13 +2236,14 @@ TextureImporter:
       name: Dungeon Tilemap_95
       rect:
         serializedVersion: 2
-        x: 512
-        y: 768
+        x: 768
+        y: 512
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2142,13 +2258,14 @@ TextureImporter:
       name: Dungeon Tilemap_96
       rect:
         serializedVersion: 2
-        x: 640
-        y: 768
+        x: 896
+        y: 512
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2163,13 +2280,14 @@ TextureImporter:
       name: Dungeon Tilemap_97
       rect:
         serializedVersion: 2
-        x: 768
-        y: 768
+        x: 1024
+        y: 512
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2184,13 +2302,14 @@ TextureImporter:
       name: Dungeon Tilemap_98
       rect:
         serializedVersion: 2
-        x: 896
-        y: 768
+        x: 1152
+        y: 512
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2205,13 +2324,14 @@ TextureImporter:
       name: Dungeon Tilemap_99
       rect:
         serializedVersion: 2
-        x: 128
-        y: 640
+        x: 1408
+        y: 512
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2226,13 +2346,14 @@ TextureImporter:
       name: Dungeon Tilemap_100
       rect:
         serializedVersion: 2
-        x: 256
-        y: 640
+        x: 1536
+        y: 512
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2247,13 +2368,14 @@ TextureImporter:
       name: Dungeon Tilemap_101
       rect:
         serializedVersion: 2
-        x: 512
-        y: 640
+        x: 1664
+        y: 512
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2268,13 +2390,14 @@ TextureImporter:
       name: Dungeon Tilemap_102
       rect:
         serializedVersion: 2
-        x: 640
-        y: 640
+        x: 1792
+        y: 512
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2289,13 +2412,14 @@ TextureImporter:
       name: Dungeon Tilemap_103
       rect:
         serializedVersion: 2
-        x: 768
-        y: 640
+        x: 128
+        y: 384
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2310,13 +2434,14 @@ TextureImporter:
       name: Dungeon Tilemap_104
       rect:
         serializedVersion: 2
-        x: 896
-        y: 640
+        x: 256
+        y: 384
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2331,13 +2456,14 @@ TextureImporter:
       name: Dungeon Tilemap_105
       rect:
         serializedVersion: 2
-        x: 1024
-        y: 640
+        x: 384
+        y: 384
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2352,13 +2478,14 @@ TextureImporter:
       name: Dungeon Tilemap_106
       rect:
         serializedVersion: 2
-        x: 1152
-        y: 640
+        x: 512
+        y: 384
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2373,13 +2500,14 @@ TextureImporter:
       name: Dungeon Tilemap_107
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 640
+        x: 640
+        y: 384
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2394,13 +2522,14 @@ TextureImporter:
       name: Dungeon Tilemap_108
       rect:
         serializedVersion: 2
-        x: 1408
-        y: 640
+        x: 768
+        y: 384
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2415,13 +2544,14 @@ TextureImporter:
       name: Dungeon Tilemap_109
       rect:
         serializedVersion: 2
-        x: 1536
-        y: 640
+        x: 896
+        y: 384
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2436,13 +2566,14 @@ TextureImporter:
       name: Dungeon Tilemap_110
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 640
+        x: 1024
+        y: 384
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2457,13 +2588,14 @@ TextureImporter:
       name: Dungeon Tilemap_111
       rect:
         serializedVersion: 2
-        x: 1792
-        y: 640
+        x: 1152
+        y: 384
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2478,13 +2610,14 @@ TextureImporter:
       name: Dungeon Tilemap_112
       rect:
         serializedVersion: 2
-        x: 512
-        y: 512
+        x: 1280
+        y: 384
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2499,13 +2632,14 @@ TextureImporter:
       name: Dungeon Tilemap_113
       rect:
         serializedVersion: 2
-        x: 640
-        y: 512
+        x: 1408
+        y: 384
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2520,13 +2654,14 @@ TextureImporter:
       name: Dungeon Tilemap_114
       rect:
         serializedVersion: 2
-        x: 768
-        y: 512
+        x: 1536
+        y: 384
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2541,13 +2676,14 @@ TextureImporter:
       name: Dungeon Tilemap_115
       rect:
         serializedVersion: 2
-        x: 896
-        y: 512
+        x: 1664
+        y: 384
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2562,13 +2698,14 @@ TextureImporter:
       name: Dungeon Tilemap_116
       rect:
         serializedVersion: 2
-        x: 1024
-        y: 512
+        x: 1792
+        y: 384
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2583,13 +2720,14 @@ TextureImporter:
       name: Dungeon Tilemap_117
       rect:
         serializedVersion: 2
-        x: 1152
-        y: 512
+        x: 128
+        y: 256
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2604,13 +2742,14 @@ TextureImporter:
       name: Dungeon Tilemap_118
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 512
+        x: 256
+        y: 256
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2625,13 +2764,14 @@ TextureImporter:
       name: Dungeon Tilemap_119
       rect:
         serializedVersion: 2
-        x: 1408
-        y: 512
+        x: 384
+        y: 256
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2646,13 +2786,14 @@ TextureImporter:
       name: Dungeon Tilemap_120
       rect:
         serializedVersion: 2
-        x: 1536
-        y: 512
+        x: 512
+        y: 256
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2667,13 +2808,14 @@ TextureImporter:
       name: Dungeon Tilemap_121
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 512
+        x: 640
+        y: 256
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2688,13 +2830,14 @@ TextureImporter:
       name: Dungeon Tilemap_122
       rect:
         serializedVersion: 2
-        x: 1792
-        y: 512
+        x: 1024
+        y: 256
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -2709,19 +2852,20 @@ TextureImporter:
       name: Dungeon Tilemap_123
       rect:
         serializedVersion: 2
-        x: 128
-        y: 384
+        x: 1152
+        y: 256
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 687c560abb93d564b96948eac1cb0524
-      internalID: -1906728706
+      spriteID: 2a4c4b24315c5514db46eca8e3ecb2b2
+      internalID: 1093415222
       vertices: []
       indices: 
       edges: []
@@ -2730,297 +2874,26 @@ TextureImporter:
       name: Dungeon Tilemap_124
       rect:
         serializedVersion: 2
-        x: 256
-        y: 384
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e87aca1949d71ad44b08f4c95436585f
-      internalID: -1291864461
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dungeon Tilemap_125
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 384
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c855d9d226225164b8dbc3d056454b77
-      internalID: -643114516
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dungeon Tilemap_126
-      rect:
-        serializedVersion: 2
-        x: 640
-        y: 384
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: eb69384213d98c44dad83140777aa0dc
-      internalID: -780177735
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dungeon Tilemap_127
-      rect:
-        serializedVersion: 2
-        x: 768
-        y: 384
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ac9e91a903b492545bf515749389e08f
-      internalID: -1899576630
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dungeon Tilemap_128
-      rect:
-        serializedVersion: 2
-        x: 896
-        y: 384
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 60b69ef33a0cc134885fea438685afc9
-      internalID: -1117367323
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dungeon Tilemap_129
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 384
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 95a197f19d5d75943abc3b0ec7b82318
-      internalID: 364929471
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dungeon Tilemap_130
-      rect:
-        serializedVersion: 2
-        x: 1152
-        y: 384
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5688c27c61936ea428dc3724891be6df
-      internalID: -24893523
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dungeon Tilemap_131
-      rect:
-        serializedVersion: 2
         x: 1280
-        y: 384
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fa2e9b877bc94134e85d8ecadf417278
-      internalID: -54584769
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dungeon Tilemap_132
-      rect:
-        serializedVersion: 2
-        x: 1408
-        y: 384
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 87832d965bd2c5241b344447e414d30e
-      internalID: 1435667926
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dungeon Tilemap_133
-      rect:
-        serializedVersion: 2
-        x: 1536
-        y: 384
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 21bc015273ff14947a42e72a90970756
-      internalID: -1483412337
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dungeon Tilemap_134
-      rect:
-        serializedVersion: 2
-        x: 1664
-        y: 384
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f12c194f1b05d2a4e9a39beb7b355e26
-      internalID: -2144888093
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dungeon Tilemap_135
-      rect:
-        serializedVersion: 2
-        x: 1792
-        y: 384
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e78ba7789484a2e4db505012e2d4585e
-      internalID: 2009730792
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dungeon Tilemap_136
-      rect:
-        serializedVersion: 2
-        x: 128
         y: 256
         width: 128
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fa1ff562194151f4a816b7d6c044ec0e
-      internalID: -734028852
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dungeon Tilemap_137
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 256
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0b3cb846c915a1146b3d417a79741f13
-      internalID: 1631420629
+      spriteID: 1ef730eca8cec0d449694354f6a8fed1
+      internalID: 2127950476
       vertices: []
       indices: 
       edges: []
       weights: []
     outline: []
+    customData: 
     physicsShape: []
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
@@ -3030,6 +2903,10 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Dungeon Tilemap_0: 417303959
       Dungeon Tilemap_1: -1357355407
@@ -3059,22 +2936,9 @@ TextureImporter:
       Dungeon Tilemap_120: 1969359752
       Dungeon Tilemap_121: -1102613226
       Dungeon Tilemap_122: 1575494964
-      Dungeon Tilemap_123: -1906728706
-      Dungeon Tilemap_124: -1291864461
-      Dungeon Tilemap_125: -643114516
-      Dungeon Tilemap_126: -780177735
-      Dungeon Tilemap_127: -1899576630
-      Dungeon Tilemap_128: -1117367323
-      Dungeon Tilemap_129: 364929471
+      Dungeon Tilemap_123: 1093415222
+      Dungeon Tilemap_124: 2127950476
       Dungeon Tilemap_13: -29375790
-      Dungeon Tilemap_130: -24893523
-      Dungeon Tilemap_131: -54584769
-      Dungeon Tilemap_132: 1435667926
-      Dungeon Tilemap_133: -1483412337
-      Dungeon Tilemap_134: -2144888093
-      Dungeon Tilemap_135: 2009730792
-      Dungeon Tilemap_136: -734028852
-      Dungeon Tilemap_137: 1631420629
       Dungeon Tilemap_14: -1459933338
       Dungeon Tilemap_15: -1994803430
       Dungeon Tilemap_16: -1288028889
@@ -3174,10 +3038,3 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 320917
-  packageName: "Free 2D Platformer Tilemap Pack \u2013 Dungeon Theme"
-  packageVersion: 1.0
-  assetPath: Assets/2D Dungeon Tilemap/2D Dungeon Tileset/Dungeon Tilemap.png
-  uploadId: 777053
