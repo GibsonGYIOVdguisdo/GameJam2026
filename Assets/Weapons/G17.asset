@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7f3e2a19d4c4810a5e6c3f812d94b07, type: 3}
+  m_Name: G17
+  m_EditorClassIdentifier: Assembly-CSharp::RangedWeapon
+  weaponName: G17
+  weaponSprite: {fileID: 0}
+  weaponPrefab: {fileID: 3929475665221137477, guid: c4d1265279a8ec148aa97ddb59885154, type: 3}
+  autoFitVisualSize: 1
+  targetVisualSize: 0.63
+  visualPositionOffset: {x: -0.2, y: 0.11, z: 0}
+  visualRotationOffset: -21.4
+  visualScale: {x: 1, y: 1, z: 1}
+  sortingOrderOffset: 0
+  animationState: 2
+  animationIndex: 0
+  damage: 1
+  cooldown: 0.35
+  allowAutofire: 1
+  radius: 0.75
+  offset: {x: 0.75, y: 0.5}
+  knockback: {x: 4, y: 2}
+  range: 15
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
