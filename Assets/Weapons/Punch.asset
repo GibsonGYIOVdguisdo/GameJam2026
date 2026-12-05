@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d8a8779bd5992c4aaa110ba1e7ede01, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  weaponName: Punch
+  weaponSprite: {fileID: 0}
+  weaponPrefab: {fileID: 0}
+  autoFitVisualSize: 1
+  targetVisualSize: 0.7
+  visualPositionOffset: {x: 0, y: 0, z: 0}
+  visualRotationOffset: 0
+  visualScale: {x: 1, y: 1, z: 1}
+  sortingOrderOffset: 0
+  animationState: 2
+  animationIndex: 0
+  damage: 1
+  cooldown: 0.4
+  allowAutofire: 1
+  radius: 0.75
+  offset: {x: 0.75, y: 0.5}
+  knockback: {x: 4, y: 2}

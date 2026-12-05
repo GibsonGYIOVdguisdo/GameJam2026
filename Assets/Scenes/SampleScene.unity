@@ -239,6 +239,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1382782348239096657, guid: 6c4d025f7cfa84371b946fd4062d48a9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1183098274}
+    - targetCorrespondingSourceObject: {fileID: 1382782348239096657, guid: 6c4d025f7cfa84371b946fd4062d48a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1183098275}
   m_SourcePrefab: {fileID: 100100000, guid: 6c4d025f7cfa84371b946fd4062d48a9, type: 3}
 --- !u!1 &519420028
 GameObject:
@@ -605,6 +608,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d44c9cae89122fe49b0545fc82b9c98f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterHandler
+--- !u!114 &1183098275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1183098268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff3a039a04bf7ec4ca4daba26cfdfd6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterActionHandler
+  maxHealth: 3
+  health: 3
+  invulnerabilityDuration: 0.25
+  weapons:
+  - {fileID: 11400000, guid: 91d4f2a8c6e34b7085a2f1c9e7b3d602, type: 2}
+  startingWeaponIndex: 0
+  weaponHandSlot: {fileID: 0}
+  attackPoint: {fileID: 0}
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  destroyOnDeath: 0
+  destroyDelay: 2
+  onAttackEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  onDamageEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  onDeathEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1775876339
 GameObject:
   m_ObjectHideFlags: 0
