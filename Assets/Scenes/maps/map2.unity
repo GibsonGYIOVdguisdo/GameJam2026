@@ -275,7 +275,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 398ab23fe619f8648af85d15a282b517, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneScript.CameraFollow2D
-  target: {fileID: 483959995}
+  target: {fileID: 0}
   offset: {x: 0, y: 1, z: -10}
   smoothSpeed: 15
 --- !u!114 &112069509
@@ -1206,16 +1206,23 @@ PrefabInstance:
       propertyPath: m_Name
       value: player
       objectReference: {fileID: 0}
+    - target: {fileID: 7767377991602617213, guid: 9282c22f47eed904cb3072519e75afdf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.73
+      objectReference: {fileID: 0}
+    - target: {fileID: 7767377991602617213, guid: 9282c22f47eed904cb3072519e75afdf, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -43.54
+      objectReference: {fileID: 0}
+    - target: {fileID: 7767377991602617213, guid: 9282c22f47eed904cb3072519e75afdf, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -7.83
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9282c22f47eed904cb3072519e75afdf, type: 3}
---- !u!224 &483959995 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 937099513432943024, guid: 9282c22f47eed904cb3072519e75afdf, type: 3}
-  m_PrefabInstance: {fileID: 483959994}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &527849448
 PrefabInstance:
   m_ObjectHideFlags: 0

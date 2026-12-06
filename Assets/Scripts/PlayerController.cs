@@ -44,6 +44,9 @@ public class PlayerController : MonoBehaviour
     float nextJumpTime;
     float lastGroundedTime = float.NegativeInfinity;
     bool wasGrounded;
+    float externalLaunchUntil;
+    bool forceConstantUpward;
+    float forcedUpwardSpeed;
 
     bool IsOnLadder => ladderOverlapCount > 0;
 
@@ -132,6 +135,29 @@ public class PlayerController : MonoBehaviour
         SceneManager.LoadScene(activeScene.name);
 #endif
     }
+    public void DisableGravity(float constantUpwardSpeed = 0f)
+    {
+        defaultGravityScale = 0f;
+        if (rb != null)
+        {
+            rb.gravityScale = 0f;
+        }
+        if (constantUpwardSpeed > 0f)
+        {
+            forceConstantUpward = true;
+            forcedUpwardSpeed = constantUpwardSpeed;
+        }
+    }
+
+    public void ApplyLaunchVelocity(Vector2 velocity, float launchDuration = 0.35f)
+    {
+        if (rb == null) return;
+        rb.linearVelocity = velocity;
+        externalLaunchUntil = Mathf.Max(externalLaunchUntil, Time.time + launchDuration);
+        lastGroundedTime = float.NegativeInfinity;
+        nextJumpTime = Time.time + 0.1f;
+    }
+
     void Update()
     {
         UpdateMoveValuesFromKeyboard();
@@ -157,6 +183,12 @@ public class PlayerController : MonoBehaviour
 
         var kb = Keyboard.current;
         if (kb == null) return;
+
+        if (kb.qKey.wasPressedThisFrame && actionHandler != null && !actionHandler.IsDead)
+        {
+            actionHandler.Die();
+            return;
+        }
 
         moveX = (kb.dKey.isPressed ? 1f : 0f)
               - (kb.aKey.isPressed ? 1f : 0f);
@@ -188,6 +220,19 @@ public class PlayerController : MonoBehaviour
 
         var mouse = Mouse.current;
         if (mouse == null) return;
+
+        if (actionHandler.weapons != null && actionHandler.weapons.Count > 1)
+        {
+            float scrollY = mouse.scroll.ReadValue().y;
+            if (scrollY > 0.01f)
+            {
+                actionHandler.PreviousWeapon();
+            }
+            else if (scrollY < -0.01f)
+            {
+                actionHandler.NextWeapon();
+            }
+        }
 
         bool autofire = actionHandler.CurrentWeapon != null && actionHandler.CurrentWeapon.allowAutofire;
         bool triggered = autofire
@@ -280,11 +325,14 @@ public class PlayerController : MonoBehaviour
             targetSpeed = 0f;
         }
 
-        float newSpeed = Mathf.Clamp(
-            Mathf.MoveTowards(rb.linearVelocity.x, targetSpeed, rate * Time.fixedDeltaTime),
-            -moveSpeed,
-            moveSpeed
-        );
+        bool isExternallyLaunched = Time.time < externalLaunchUntil || (!grounded && Mathf.Abs(rb.linearVelocity.x) > moveSpeed + 0.5f);
+        float newSpeed = isExternallyLaunched
+            ? Mathf.MoveTowards(rb.linearVelocity.x, targetSpeed, airAcceleration * 0.25f * Time.fixedDeltaTime)
+            : Mathf.Clamp(
+                Mathf.MoveTowards(rb.linearVelocity.x, targetSpeed, rate * Time.fixedDeltaTime),
+                -moveSpeed,
+                moveSpeed
+            );
 
         // Stick to slopes <= maxSlopeAngle when walking down (or moving/standing along a slope)
         if (!justJumped && !steppedUp && (grounded || wasGrounded) && rb.linearVelocity.y <= 0.1f)
@@ -326,7 +374,8 @@ public class PlayerController : MonoBehaviour
         }
 
         rb.gravityScale = defaultGravityScale;
-        rb.linearVelocity = new Vector2(newSpeed, rb.linearVelocity.y);
+        float velY = forceConstantUpward ? forcedUpwardSpeed : rb.linearVelocity.y;
+        rb.linearVelocity = new Vector2(newSpeed, velY);
 
         if (!justJumped && rb.linearVelocity.y <= 0.1f && HasGroundWithin(0.08f))
         {
@@ -424,6 +473,7 @@ public class PlayerController : MonoBehaviour
         bool found = false;
         for (int i = 0; i < hitCount; i++)
         {
+            if (IsHazardCollider(hits[i].collider)) continue;
             if (hits[i].normal.y > 0.5f && hits[i].distance < closest)
             {
                 closest = hits[i].distance;
@@ -461,12 +511,20 @@ public class PlayerController : MonoBehaviour
         int hitCount = col.Cast(Vector2.down, filter, hits, distance);
         for (int i = 0; i < hitCount; i++)
         {
+            if (IsHazardCollider(hits[i].collider)) continue;
             if (hits[i].normal.y > 0.5f)
             {
                 return true;
             }
         }
         return false;
+    }
+
+    static bool IsHazardCollider(Collider2D target)
+    {
+        if (target == null) return false;
+        return target.GetComponentInParent<KillOnTouch>() != null
+            || target.GetComponentInParent<DamageOnTouch>() != null;
     }
 
     void StopClimbing()

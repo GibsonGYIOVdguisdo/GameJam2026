@@ -12,6 +12,7 @@ public class ProximityDialog : MonoBehaviour
     [TextArea(2, 5)]
     [SerializeField] private string[] messages = { "Hello!" };
     [SerializeField] private float range = 3f;
+    [SerializeField] private float horizontalOffset = 0f;
     [SerializeField] private float verticalOffset = 1.5f;
 
     [Header("Timing")]
@@ -33,6 +34,7 @@ public class ProximityDialog : MonoBehaviour
     public UnityEvent<string> onDialogMessage;
 
     private Transform playerTransform;
+    private CharacterActionHandler actionHandler;
     private bool wasInRange;
     private bool isFadingOut;
     private CanvasGroup canvasGroup;
@@ -42,6 +44,7 @@ public class ProximityDialog : MonoBehaviour
 
     private void Awake()
     {
+        actionHandler = GetComponentInParent<CharacterActionHandler>();
         EnsureDialogUI();
         if (canvasGroup != null)
         {
@@ -52,6 +55,16 @@ public class ProximityDialog : MonoBehaviour
 
     private void Update()
     {
+        if (actionHandler != null && actionHandler.IsDead)
+        {
+            if (wasInRange || (dialogRoot != null && dialogRoot.activeSelf))
+            {
+                wasInRange = false;
+                HideDialog();
+            }
+            return;
+        }
+
         if (playerTransform == null)
         {
             FindPlayer();
@@ -75,6 +88,7 @@ public class ProximityDialog : MonoBehaviour
 
     public void ShowDialog()
     {
+        if (actionHandler != null && actionHandler.IsDead) return;
         if (messages == null || messages.Length == 0) return;
 
         string chosenMessage = messages[Random.Range(0, messages.Length)];
@@ -218,7 +232,7 @@ public class ProximityDialog : MonoBehaviour
 
         GameObject canvasObj = new GameObject("DialogCanvas");
         canvasObj.transform.SetParent(transform, false);
-        canvasObj.transform.localPosition = new Vector3(0f, verticalOffset, 0f);
+        canvasObj.transform.localPosition = new Vector3(horizontalOffset, verticalOffset, 0f);
 
         Canvas canvas = canvasObj.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.WorldSpace;
@@ -336,9 +350,21 @@ public class ProximityDialog : MonoBehaviour
         if (generatedTexture != null) Destroy(generatedTexture);
     }
 
+    private void OnValidate()
+    {
+        if (dialogRoot != null)
+        {
+            dialogRoot.transform.localPosition = new Vector3(horizontalOffset, verticalOffset, 0f);
+        }
+    }
+
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.cyan;
         Gizmos.DrawWireSphere(transform.position, range);
+
+        Gizmos.color = Color.yellow;
+        Vector3 bubbleCenter = transform.TransformPoint(new Vector3(horizontalOffset, verticalOffset, 0f));
+        Gizmos.DrawWireCube(bubbleCenter, new Vector3(220f * 0.015f, 70f * 0.015f, 0.01f));
     }
 }

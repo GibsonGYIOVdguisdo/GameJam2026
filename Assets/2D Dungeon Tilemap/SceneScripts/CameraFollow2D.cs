@@ -15,6 +15,11 @@ namespace SceneScript
         public float smoothSpeed = 5f;
         // Higher values result in snappier movement; lower values make it smoother and more gradual
 
+        [Header("Zoom")]
+        [Min(0.5f)]
+        public float orthographicSize = 5f;
+
+        private Camera cam;
         private float shakeTimeRemaining;
         private float shakeDuration;
         private float shakeMagnitude;
@@ -28,11 +33,63 @@ namespace SceneScript
             shakeMagnitude = Mathf.Max(shakeMagnitude, magnitude);
         }
 
+        void Awake()
+        {
+            cam = GetComponent<Camera>();
+            ApplyZoom();
+        }
+
+        void OnValidate()
+        {
+            orthographicSize = Mathf.Max(0.5f, orthographicSize);
+            if (cam == null) cam = GetComponent<Camera>();
+            ApplyZoom();
+        }
+
+        void Start()
+        {
+            TryAutoAssignTarget();
+            ApplyZoom();
+        }
+
+        void ApplyZoom()
+        {
+            if (cam != null && cam.orthographic)
+            {
+                cam.orthographicSize = orthographicSize;
+            }
+        }
+
+        void TryAutoAssignTarget()
+        {
+            if (target != null) return;
+
+            PlayerController player = FindFirstObjectByType<PlayerController>();
+            if (player != null)
+            {
+                target = player.transform;
+                return;
+            }
+
+            GameObject tagged = GameObject.FindGameObjectWithTag("Player");
+            if (tagged != null)
+            {
+                target = tagged.transform;
+            }
+        }
+
         void LateUpdate()
         {
+            ApplyZoom();
+
             // Remove previous frame's shake before computing follow position
             transform.position -= lastAppliedShakeOffset;
             lastAppliedShakeOffset = Vector3.zero;
+
+            if (target == null)
+            {
+                TryAutoAssignTarget();
+            }
 
             // Make sure a target has been assigned
             if (target != null)

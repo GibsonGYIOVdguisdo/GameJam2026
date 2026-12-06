@@ -3,6 +3,7 @@ using UnityEngine;
 public class DamageOnTouch : MonoBehaviour
 {
     public int damage = 1;
+    public bool playerOnly = false;
     [HideInInspector] public GameObject owner;
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -20,6 +21,7 @@ public class DamageOnTouch : MonoBehaviour
     {
         if (collision == null) return;
         if (owner != null && collision.transform.IsChildOf(owner.transform)) return;
+        if (playerOnly && collision.GetComponentInParent<PlayerController>() == null) return;
 
         CharacterActionHandler collidedCharacter = collision.GetComponentInParent<CharacterActionHandler>();
         if (collidedCharacter != null)

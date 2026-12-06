@@ -140,36 +140,12 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1140000000000000002, guid: 4de27e4df05f28449bdf0f41314e79c8, type: 3}
-      propertyPath: bloodColor.b
-      value: 0.29261282
-      objectReference: {fileID: 0}
-    - target: {fileID: 1140000000000000002, guid: 4de27e4df05f28449bdf0f41314e79c8, type: 3}
-      propertyPath: bloodColor.g
-      value: 0.19999999
-      objectReference: {fileID: 0}
-    - target: {fileID: 1140000000000000002, guid: 4de27e4df05f28449bdf0f41314e79c8, type: 3}
-      propertyPath: bloodColor.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1140000000000000002, guid: 4de27e4df05f28449bdf0f41314e79c8, type: 3}
       propertyPath: destroyOnDeath
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1140000000000000002, guid: 4de27e4df05f28449bdf0f41314e79c8, type: 3}
-      propertyPath: bleedAfterDeath
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1140000000000000002, guid: 4de27e4df05f28449bdf0f41314e79c8, type: 3}
       propertyPath: deathBloodCount
       value: 122
-      objectReference: {fileID: 0}
-    - target: {fileID: 1140000000000000002, guid: 4de27e4df05f28449bdf0f41314e79c8, type: 3}
-      propertyPath: onDeathEvent.m_PersistentCalls.m_Calls.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1140000000000000002, guid: 4de27e4df05f28449bdf0f41314e79c8, type: 3}
-      propertyPath: onDeathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4000000000000000001, guid: 4de27e4df05f28449bdf0f41314e79c8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -210,14 +186,6 @@ PrefabInstance:
     - target: {fileID: 4000000000000000001, guid: 4de27e4df05f28449bdf0f41314e79c8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6100000000000000001, guid: 4de27e4df05f28449bdf0f41314e79c8, type: 3}
-      propertyPath: m_Size.y
-      value: 1.65
-      objectReference: {fileID: 0}
-    - target: {fileID: 6100000000000000001, guid: 4de27e4df05f28449bdf0f41314e79c8, type: 3}
-      propertyPath: m_Offset.y
-      value: -0.08
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

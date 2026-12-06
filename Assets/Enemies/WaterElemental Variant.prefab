@@ -229,8 +229,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff3a039a04bf7ec4ca4daba26cfdfd6a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterActionHandler
-  maxHealth: 3
-  health: 3
+  maxHealth: 1
+  health: 1
   invulnerabilityDuration: 0.25
   weapons: []
   startingWeaponIndex: 0
@@ -239,15 +239,30 @@ MonoBehaviour:
   targetLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  destroyOnDeath: 1
+  destroyOnDeath: 0
   destroyDelay: 4
   spawnBloodOnDamage: 1
   spawnBloodOnDeath: 1
   bloodColor: {r: 1, g: 0.19999999, b: 0.29261282, a: 1}
   bloodSpawnOffset: {x: 0, y: 0.5}
   damageBloodCount: 12
-  deathBloodCount: 30
+  deathBloodCount: 122
   bloodPixelSize: 0.06
+  bleedAfterDeath: 0
+  postDeathBleedInterval: 0.25
+  postDeathBleedCount: 6
+  bleedWhenHitWhileDead: 1
+  deadHitBloodCount: 16
+  damageOnContact: 0
+  onlyDamagePlayer: 1
+  contactDamage: 1
+  contactKnockback: {x: 4, y: 2}
+  contactDamageCooldown: 0.5
+  defaultFacingLeft: 0
+  fallbackHandOffset: {x: 0.35, y: 0.2, z: 0}
+  attackTrigger: Attack
+  damageTrigger: Damage
+  deathTrigger: Death
   onAttackEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -269,9 +284,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e2a8c1f4d9b47308a1c6e2b9d4f7051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaterElemental
-  hasDeathAnimation: 0
-  deathAnimation: 3
-  disableColliderOnDeath: 1
+  corpseMass: 0.5
+  corpseLinearDamping: 1.2
+  corpseGravityScale: 3
+  corpsePhysicsMaterial: {fileID: 0}
+  corpseBounciness: 0.65
+  corpseFriction: 0.25
+  deathLaunchForceX: 9
+  deathLaunchForceY: 6
+  corpseHitKnockbackMultiplierX: 2.2
+  corpseHitKnockbackMultiplierY: 1.8
+  gridColumns: 6
+  gridRows: 6
+  corpseRestWidthMultiplier: 1.35
+  corpseRestHeightMultiplier: 0.55
+  shapeStiffness: 180
+  neighborStiffness: 120
+  softbodyDamping: 8
+  inertiaStrength: 0.04
+  contactPushStrength: 4.5
+  contactRadius: 0.7
+  maxVertexDisplacement: 0.35
+  corpseColliderScale: 0.75
+  corpseBumpBloodCount: 10
+  corpseBumpBleedCooldown: 0.18
   dropWeapon: {fileID: 11400000, guid: f2b8d5a16c9e47049a3c7e2b5d1f6055, type: 2}
   dropDisplayName: Water Powers
   autoEquipDrop: 1

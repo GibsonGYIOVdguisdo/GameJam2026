@@ -20,6 +20,9 @@ public class ParallaxLayer : MonoBehaviour
 
     SpriteRenderer spriteRenderer;
     Camera camComponent;
+    Vector3 baseLocalScale;
+    float baseSpriteWidth;
+    float baseSpriteHeight;
     float spriteWidth;
     float spriteHeight;
     float startPosX;
@@ -28,6 +31,8 @@ public class ParallaxLayer : MonoBehaviour
 
     void Start()
     {
+        baseLocalScale = transform.localScale;
+
         if (cameraTransform == null && Camera.main != null)
         {
             cameraTransform = Camera.main.transform;
@@ -41,8 +46,10 @@ public class ParallaxLayer : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         if (spriteRenderer != null && spriteRenderer.sprite != null)
         {
-            spriteWidth = spriteRenderer.bounds.size.x;
-            spriteHeight = spriteRenderer.bounds.size.y;
+            baseSpriteWidth = spriteRenderer.bounds.size.x;
+            baseSpriteHeight = spriteRenderer.bounds.size.y;
+            spriteWidth = baseSpriteWidth;
+            spriteHeight = baseSpriteHeight;
 
             if (infiniteHorizontal && spriteWidth > 0f)
             {
@@ -52,9 +59,30 @@ public class ParallaxLayer : MonoBehaviour
             }
         }
 
+        UpdateZoomScale();
+
         startPosX = transform.position.x;
         startPosY = cameraTransform != null ? cameraTransform.position.y : transform.position.y;
         startCamY = startPosY;
+    }
+
+    void UpdateZoomScale()
+    {
+        if (camComponent == null || !camComponent.orthographic || baseSpriteHeight <= 0f || baseSpriteWidth <= 0f)
+            return;
+
+        float camHeight = camComponent.orthographicSize * 2f;
+        float camWidth = camHeight * camComponent.aspect;
+
+        // Ensure the background always covers the full camera height (plus a small margin for shake)
+        // and that 3 horizontal tiles cover the camera width.
+        float neededScaleY = (camHeight * 1.08f) / baseSpriteHeight;
+        float neededScaleX = (camWidth * 1.08f) / (baseSpriteWidth * (infiniteHorizontal ? 2f : 1f));
+        float mult = Mathf.Max(1f, neededScaleY, neededScaleX);
+
+        transform.localScale = new Vector3(baseLocalScale.x * mult, baseLocalScale.y * mult, baseLocalScale.z);
+        spriteWidth = baseSpriteWidth * mult;
+        spriteHeight = baseSpriteHeight * mult;
     }
 
     void CreateTileClone(string cloneName, Vector3 localOffset)
@@ -84,6 +112,8 @@ public class ParallaxLayer : MonoBehaviour
             cameraTransform = Camera.main.transform;
             camComponent = cameraTransform.GetComponent<Camera>();
         }
+
+        UpdateZoomScale();
 
         float camX = cameraTransform.position.x;
         float camY = cameraTransform.position.y;

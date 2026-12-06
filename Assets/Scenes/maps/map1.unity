@@ -82273,11 +82273,6 @@ Transform:
   - {fileID: 5560807883821571004}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!224 &974699548 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 937099513432943024, guid: 9282c22f47eed904cb3072519e75afdf, type: 3}
-  m_PrefabInstance: {fileID: 1163108122}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1163108122
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -82369,6 +82364,18 @@ PrefabInstance:
     - target: {fileID: 4939660371175663544, guid: 9282c22f47eed904cb3072519e75afdf, type: 3}
       propertyPath: m_Name
       value: player
+      objectReference: {fileID: 0}
+    - target: {fileID: 7767377991602617213, guid: 9282c22f47eed904cb3072519e75afdf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.49
+      objectReference: {fileID: 0}
+    - target: {fileID: 7767377991602617213, guid: 9282c22f47eed904cb3072519e75afdf, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -29.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 7767377991602617213, guid: 9282c22f47eed904cb3072519e75afdf, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -5.85
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -83513,7 +83520,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 398ab23fe619f8648af85d15a282b517, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneScript.CameraFollow2D
-  target: {fileID: 974699548}
+  target: {fileID: 0}
   offset: {x: 0, y: 1, z: -10}
   smoothSpeed: 15
 --- !u!1 &1696322347
@@ -84005,17 +84012,29 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 937725030}
     m_Modifications:
+    - target: {fileID: 1020352396905716094, guid: ab2fbebbc7ade4a4c8ca18dd95837fa6, type: 3}
+      propertyPath: m_Size.x
+      value: 1.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1020352396905716094, guid: ab2fbebbc7ade4a4c8ca18dd95837fa6, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.44
+      objectReference: {fileID: 0}
+    - target: {fileID: 1020352396905716094, guid: ab2fbebbc7ade4a4c8ca18dd95837fa6, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.11
+      objectReference: {fileID: 0}
     - target: {fileID: 1772135600196444325, guid: ab2fbebbc7ade4a4c8ca18dd95837fa6, type: 3}
       propertyPath: m_Name
       value: TX Village Props_17
       objectReference: {fileID: 0}
     - target: {fileID: 9050944008506263572, guid: ab2fbebbc7ade4a4c8ca18dd95837fa6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 22.334187
+      value: 21.978
       objectReference: {fileID: 0}
     - target: {fileID: 9050944008506263572, guid: ab2fbebbc7ade4a4c8ca18dd95837fa6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.2543945
+      value: 5.573
       objectReference: {fileID: 0}
     - target: {fileID: 9050944008506263572, guid: ab2fbebbc7ade4a4c8ca18dd95837fa6, type: 3}
       propertyPath: m_LocalPosition.z
