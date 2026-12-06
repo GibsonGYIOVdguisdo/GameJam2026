@@ -137,9 +137,12 @@ public class WaterProjectile : MonoBehaviour
                 float dirX = Mathf.Abs(velX) > 0.01f ? Mathf.Sign(velX) : 1f;
                 Vector2 hitKnockback = new Vector2(dirX * knockback.x, knockback.y);
 
-                if (damage > 0)
+                bool isFireBoss = target.GetComponentInParent<FireElementalBoss>() != null;
+                int appliedDamage = isFireBoss ? Mathf.Max(damage, 3) : damage;
+
+                if (appliedDamage > 0)
                 {
-                    target.Damage(damage, hitKnockback, hit.point);
+                    target.Damage(appliedDamage, hitKnockback, hit.point);
                 }
                 else
                 {
