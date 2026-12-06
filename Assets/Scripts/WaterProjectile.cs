@@ -115,6 +115,17 @@ public class WaterProjectile : MonoBehaviour
     void HandleImpact(RaycastHit2D hit)
     {
         Collider2D hitCol = hit.collider;
+
+        if (hitCol.GetComponentInParent<Fridge>() != null || hitCol.GetComponentInParent<IceBall>() != null)
+        {
+            float iceRadius = Mathf.Max(0.35f, radius * 2f);
+            Vector2 spawnPos = hit.point + hit.normal * iceRadius;
+            IceBall.Spawn(spawnPos, iceRadius);
+            SpawnImpactSplash(hit.point);
+            FinishAndDestroy();
+            return;
+        }
+
         bool inTargetLayers = (targetLayers.value & (1 << hitCol.gameObject.layer)) != 0;
 
         if (inTargetLayers)
