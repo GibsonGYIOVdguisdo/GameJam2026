@@ -44,7 +44,8 @@ public class Weapon : ScriptableObject
             }
 
             damagedTargets.Add(target);
-            target.Damage(damage, hitKnockback);
+            Vector2 hitPoint = hit.ClosestPoint(origin);
+            target.Damage(damage, hitKnockback, hitPoint);
         }
     }
 
