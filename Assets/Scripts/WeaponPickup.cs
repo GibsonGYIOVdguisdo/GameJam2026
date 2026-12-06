@@ -68,6 +68,7 @@ public class WeaponPickup : MonoBehaviour
         if (actionHandler == null) return;
 
         collected = true;
+        SoundManager.Play(SfxId.WeaponPickup);
 
         if (!actionHandler.weapons.Contains(weapon))
         {

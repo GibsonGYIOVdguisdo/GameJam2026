@@ -14,6 +14,7 @@ public class CheetoRain : MonoBehaviour
     [SerializeField] private float cheetoLifetime = 20f;
 
     private float nextSpawnTime;
+    private float nextSplatSfxTime;
 
     private void Update()
     {
@@ -68,6 +69,12 @@ public class CheetoRain : MonoBehaviour
         if (cheetoLifetime > 0f)
         {
             Destroy(cheeto, cheetoLifetime);
+        }
+
+        if (Time.time >= nextSplatSfxTime)
+        {
+            nextSplatSfxTime = Time.time + Random.Range(0.85f, 1.45f);
+            SoundManager.PlayAt(SfxId.CheetoSplat, spawnPos, 0.35f, Random.Range(0.85f, 1.15f), 0.35f);
         }
     }
 }

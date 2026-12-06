@@ -46,6 +46,15 @@ public class ProjectileWeapon : Weapon
             dripPixelSize,
             projectileGravity
         );
+
+        if (attacker != null && attacker.GetComponent<PlayerController>() != null)
+        {
+            SoundManager.Play(SfxId.WaterShoot, 0.85f);
+        }
+        else
+        {
+            SoundManager.PlayAt(SfxId.WaterShoot, origin, 0.75f);
+        }
     }
 
     public override void DrawGizmos(Vector2 origin, float facingDir)

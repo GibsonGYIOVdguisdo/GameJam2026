@@ -59,7 +59,11 @@ public class Fridge : MonoBehaviour
     private void SetOpen(bool open)
     {
         if (isOpen == open && spriteRenderer != null && spriteRenderer.sprite != null) return;
+        bool wasOpen = isOpen;
         isOpen = open;
+
+        if (!wasOpen && isOpen)
+            SoundManager.PlayAt(SfxId.FridgeOpen, transform.position);
 
         if (spriteRenderer == null) return;
         Sprite target = isOpen ? openSprite : closedSprite;
@@ -81,6 +85,7 @@ public class Fridge : MonoBehaviour
     private void Eat()
     {
         eaten = true;
+        SoundManager.PlayAt(SfxId.FridgeEat, transform.position);
 
         if (playerActionHandler != null && !playerActionHandler.IsDead && healAmount > 0)
         {

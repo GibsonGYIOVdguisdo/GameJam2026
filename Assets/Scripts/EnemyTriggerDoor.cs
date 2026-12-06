@@ -56,6 +56,8 @@ public class EnemyTriggerDoor : MonoBehaviour
         if (hasOpened) return;
         hasOpened = true;
 
+        SoundManager.PlayAt(SfxId.StoneDoorOpen, transform.position);
+
         if (proximityDialog != null)
             proximityDialog.HideDialog();
 

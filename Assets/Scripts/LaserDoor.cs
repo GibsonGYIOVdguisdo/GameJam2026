@@ -24,6 +24,7 @@ public class LaserDoor : MonoBehaviour
 
     private readonly HashSet<PressureButton> activeButtons = new HashSet<PressureButton>();
     private bool isOpen;
+    private int humLoopHandle;
 
     public Color DoorColor => doorColor;
     public bool IsOpen => isOpen;
@@ -33,6 +34,22 @@ public class LaserDoor : MonoBehaviour
         ApplyColor();
         UpdateLayout();
         SetOpen(false);
+    }
+
+    private void OnEnable()
+    {
+        if (!isOpen)
+            StartHumLoop();
+    }
+
+    private void OnDisable()
+    {
+        StopHumLoop();
+    }
+
+    private void OnDestroy()
+    {
+        StopHumLoop();
     }
 
     private void OnValidate()
@@ -67,12 +84,39 @@ public class LaserDoor : MonoBehaviour
 
     public void SetOpen(bool open)
     {
+        bool stateChanged = isOpen != open;
         isOpen = open;
 
         if (doorCollider != null)
             doorCollider.enabled = !isOpen;
 
         UpdateVisualState();
+
+        if (stateChanged)
+            SoundManager.PlayAt(SfxId.LaserDoorOpen, GetBeamCenter());
+
+        if (isOpen)
+            StopHumLoop();
+        else if (isActiveAndEnabled)
+            StartHumLoop();
+    }
+
+    private Vector3 GetBeamCenter()
+    {
+        return transform.position + new Vector3(0f, doorHeight * 0.5f, 0f);
+    }
+
+    private void StartHumLoop()
+    {
+        if (humLoopHandle > 0) return;
+        humLoopHandle = SoundManager.PlayLoop(SfxId.LaserDoorHum, GetBeamCenter(), spatialBlend: 0.75f);
+    }
+
+    private void StopHumLoop()
+    {
+        if (humLoopHandle <= 0) return;
+        SoundManager.StopLoop(humLoopHandle);
+        humLoopHandle = 0;
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

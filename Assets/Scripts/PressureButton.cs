@@ -73,7 +73,7 @@ public class PressureButton : MonoBehaviour
     private void OnDisable()
     {
         occupants.Clear();
-        SetPressed(false);
+        SetPressed(false, false);
     }
 
     private bool IsValidOccupant(Collider2D other)
@@ -83,10 +83,13 @@ public class PressureButton : MonoBehaviour
         return true;
     }
 
-    private void SetPressed(bool pressed)
+    private void SetPressed(bool pressed, bool playSfx = true)
     {
         if (isPressed == pressed) return;
         isPressed = pressed;
+
+        if (playSfx)
+            SoundManager.PlayAt(isPressed ? SfxId.ButtonPress : SfxId.ButtonRelease, transform.position);
 
         UpdateVisualState();
 

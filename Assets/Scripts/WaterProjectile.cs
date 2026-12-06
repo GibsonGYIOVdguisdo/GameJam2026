@@ -198,6 +198,8 @@ public class WaterProjectile : MonoBehaviour
 
     void SpawnImpactSplash(Vector2 point)
     {
+        SoundManager.PlayAt(SfxId.WaterSplash, point, 0.8f);
+
         GameObject splashObj = new GameObject("WaterSplash");
         splashObj.transform.position = new Vector3(point.x, point.y, transform.position.z);
 

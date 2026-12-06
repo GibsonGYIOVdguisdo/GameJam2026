@@ -34,6 +34,8 @@ public class IceBall : MonoBehaviour
         col.isTrigger = false;
         col.radius = 0.16f;
 
+        SoundManager.PlayAt(SfxId.IceFreeze, obj.transform.position);
+
         return obj.AddComponent<IceBall>();
     }
 }

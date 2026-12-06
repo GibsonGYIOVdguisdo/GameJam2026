@@ -54,6 +54,7 @@ public class WeaponChest : MonoBehaviour
     IEnumerator OpenAndRevealRoutine(CharacterActionHandler actionHandler)
     {
         isOpened = true;
+        SoundManager.PlayAt(SfxId.ChestOpen, transform.position);
 
         if (chest != null)
         {
@@ -84,6 +85,8 @@ public class WeaponChest : MonoBehaviour
 
         if (actionHandler != null)
         {
+            SoundManager.Play(SfxId.WeaponPickup);
+
             if (!actionHandler.weapons.Contains(weapon))
             {
                 actionHandler.weapons.Add(weapon);

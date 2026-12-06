@@ -16,8 +16,28 @@ public class FireWeapon : Weapon
     public float flameGrowth = 1.6f;
     public LayerMask obstacleLayers = ~0;
 
+    [System.NonSerialized] private float nextFireSfxTime;
+
+    private void OnEnable()
+    {
+        nextFireSfxTime = 0f;
+    }
+
     public override void ExecuteAttack(CharacterActionHandler attacker, Vector2 origin, float facingDir, LayerMask targetLayers)
     {
+        if (Time.time >= nextFireSfxTime || nextFireSfxTime - Time.time > 1f)
+        {
+            nextFireSfxTime = Time.time + 0.1f;
+            float pitch = Random.Range(0.92f, 1.12f);
+            if (attacker != null && attacker.GetComponent<PlayerController>() != null)
+            {
+                SoundManager.Play(SfxId.FireBurst, 0.7f, pitch);
+            }
+            else
+            {
+                SoundManager.PlayAt(SfxId.FireBurst, origin, 0.65f, pitch);
+            }
+        }
         Vector2 baseDir = GetAimDirection(attacker, origin, facingDir);
         int count = Mathf.Max(1, spheresPerShot);
 

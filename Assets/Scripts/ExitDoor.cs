@@ -44,6 +44,7 @@ public class ExitDoor : MonoBehaviour
         if (player == null) return;
 
         hasTriggered = true;
+        SoundManager.Play(SfxId.ExitPortal);
         LoadNextLevel();
     }
 

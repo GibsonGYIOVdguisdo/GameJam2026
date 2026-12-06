@@ -27,6 +27,7 @@ public class AsteroidFieldSpawner : MonoBehaviour
     private Transform playerTransform;
     private Material cachedSpriteMaterial;
     private GameObject asteroidPrefab;
+    private float nextWhooshTime;
 
     private struct AsteroidInstance
     {
@@ -81,6 +82,9 @@ public class AsteroidFieldSpawner : MonoBehaviour
             float clampedY = Mathf.Clamp(y + Random.Range(-bandYJitter, bandYJitter), minY, maxY);
             SpawnAsteroid(centerX, clampedY);
         }
+
+        nextWhooshTime = Time.time + 0.8f;
+        SoundManager.Play(SfxId.AsteroidWhoosh, 0.45f);
     }
 
     private void Update()
@@ -89,6 +93,8 @@ public class AsteroidFieldSpawner : MonoBehaviour
         float leftBound = centerX - horizontalHalfSpan;
         float rightBound = centerX + horizontalHalfSpan;
         float dt = Time.deltaTime;
+        Vector3? closestNearPlayer = null;
+        float closestDistSq = 64f; // 8 units radius
 
         for (int i = 0; i < asteroids.Count; i++)
         {
@@ -111,6 +117,22 @@ public class AsteroidFieldSpawner : MonoBehaviour
 
             a.transform.position = pos;
             a.transform.Rotate(0f, 0f, a.spin * dt);
+
+            if (playerTransform != null)
+            {
+                float dSq = ((Vector2)(pos - playerTransform.position)).sqrMagnitude;
+                if (dSq < closestDistSq)
+                {
+                    closestDistSq = dSq;
+                    closestNearPlayer = pos;
+                }
+            }
+        }
+
+        if (closestNearPlayer.HasValue && Time.time >= nextWhooshTime)
+        {
+            nextWhooshTime = Time.time + Random.Range(1.2f, 2.2f);
+            SoundManager.PlayAt(SfxId.AsteroidWhoosh, closestNearPlayer.Value, 0.55f, Random.Range(0.85f, 1.15f));
         }
     }
 
@@ -156,6 +178,11 @@ public class AsteroidFieldSpawner : MonoBehaviour
             DamageOnTouch dmg = obj.AddComponent<DamageOnTouch>();
             dmg.damage = damage;
             dmg.playerOnly = true;
+        }
+
+        if (obj.GetComponent<AsteroidImpactSfx>() == null)
+        {
+            obj.AddComponent<AsteroidImpactSfx>();
         }
 
         asteroids.Add(new AsteroidInstance
@@ -256,5 +283,22 @@ public class AsteroidFieldSpawner : MonoBehaviour
 
         tex.Apply();
         return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 16f);
+    }
+
+    private sealed class AsteroidImpactSfx : MonoBehaviour
+    {
+        private static float nextExplosionTime;
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (other == null) return;
+            if (other.GetComponentInParent<PlayerController>() == null) return;
+
+            if (Time.time >= nextExplosionTime)
+            {
+                nextExplosionTime = Time.time + 0.35f;
+                SoundManager.PlayAt(SfxId.Explosion, transform.position, 0.85f);
+            }
+        }
     }
 }

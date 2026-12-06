@@ -39,6 +39,7 @@ public class ProximityDialog : MonoBehaviour
     private bool isFadingOut;
     private CanvasGroup canvasGroup;
     private Coroutine dialogRoutine;
+    private Coroutine blipRoutine;
     private Texture2D generatedTexture;
     private Sprite generatedSprite;
 
@@ -103,8 +104,15 @@ public class ProximityDialog : MonoBehaviour
             StopCoroutine(dialogRoutine);
         }
 
+        if (blipRoutine != null)
+        {
+            StopCoroutine(blipRoutine);
+            blipRoutine = null;
+        }
+
         isFadingOut = false;
         SetVisible(true);
+        SoundManager.PlayAt(SfxId.DialogOpen, transform.position);
         onDialogMessage?.Invoke(chosenMessage);
         dialogRoutine = StartCoroutine(ShowRoutine());
     }
@@ -115,6 +123,12 @@ public class ProximityDialog : MonoBehaviour
         {
             StopCoroutine(dialogRoutine);
             dialogRoutine = null;
+        }
+
+        if (blipRoutine != null)
+        {
+            StopCoroutine(blipRoutine);
+            blipRoutine = null;
         }
 
         isFadingOut = false;
@@ -136,12 +150,20 @@ public class ProximityDialog : MonoBehaviour
             StopCoroutine(dialogRoutine);
         }
 
+        if (blipRoutine != null)
+        {
+            StopCoroutine(blipRoutine);
+            blipRoutine = null;
+        }
+
         dialogRoutine = StartCoroutine(FadeOutRoutine());
     }
 
     private IEnumerator ShowRoutine()
     {
         isFadingOut = false;
+
+        blipRoutine = StartCoroutine(PlayDialogBlipsRoutine());
 
         if (canvasGroup != null)
         {
@@ -153,7 +175,25 @@ public class ProximityDialog : MonoBehaviour
             yield return new WaitForSeconds(displayDuration);
         }
 
+        if (blipRoutine != null)
+        {
+            StopCoroutine(blipRoutine);
+        }
+
         yield return FadeOutRoutine();
+    }
+
+    private IEnumerator PlayDialogBlipsRoutine()
+    {
+        const int blipCount = 3;
+        const float blipInterval = 0.07f;
+
+        for (int i = 0; i < blipCount; i++)
+        {
+            yield return new WaitForSeconds(blipInterval);
+            if (isFadingOut) yield break;
+            SoundManager.PlayAt(SfxId.DialogBlip, transform.position);
+        }
     }
 
     private IEnumerator FadeOutRoutine()

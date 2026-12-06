@@ -26,6 +26,7 @@ public class ExplosiveBarrel : MonoBehaviour
     private Vector3 baseScale;
     private Color baseColor;
     private bool isIgnited;
+    private int fuseLoopHandle;
 
     private void Awake()
     {
@@ -35,10 +36,29 @@ public class ExplosiveBarrel : MonoBehaviour
             baseColor = spriteRenderer.color;
     }
 
+    private void OnDisable()
+    {
+        StopFuseLoop();
+    }
+
+    private void OnDestroy()
+    {
+        StopFuseLoop();
+    }
+
+    private void StopFuseLoop()
+    {
+        if (fuseLoopHandle <= 0) return;
+        SoundManager.StopLoop(fuseLoopHandle);
+        fuseLoopHandle = 0;
+    }
+
     public void Ignite()
     {
         if (isIgnited) return;
         isIgnited = true;
+        if (fuseLoopHandle <= 0)
+            fuseLoopHandle = SoundManager.PlayLoop(SfxId.BarrelFuse, transform.position, spatialBlend: 0.75f);
         StartCoroutine(IgniteAndExplodeRoutine());
     }
 
@@ -94,8 +114,11 @@ public class ExplosiveBarrel : MonoBehaviour
 
     private void Explode()
     {
+        StopFuseLoop();
+
         Collider2D selfCol = GetComponent<Collider2D>();
         Vector3 center = selfCol != null ? selfCol.bounds.center : transform.position;
+        SoundManager.PlayAt(SfxId.Explosion, center);
 
         // Launch all nearby entities with Rigidbody2D (0 damage!)
         Collider2D[] hits = Physics2D.OverlapCircleAll(center, explosionRadius);

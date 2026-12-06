@@ -61,6 +61,7 @@ public static class DeathLaserEffect
         warningRenderer.sortingOrder = 5000;
 
         // 0.5 second delay before laser hits
+        SoundManager.Play(SfxId.DeathLaserCharge, 0.9f);
         float delayElapsed = 0f;
         const float preHitDelay = 0.5f;
         while (delayElapsed < preHitDelay)
@@ -146,6 +147,7 @@ public static class DeathLaserEffect
         ApplyFriedShader(target, friedMat, 5010);
 
         // 2. IMPACT FRAME (hitstop + stark white/black high-contrast frames)
+        SoundManager.Play(SfxId.DeathLaserImpact, 1f);
         float prevTimeScale = Time.timeScale;
         Time.timeScale = 0f;
 
@@ -181,6 +183,7 @@ public static class DeathLaserEffect
         TriggerScreenShake(cam, 2.5f, 0.55f);
 
         // 3. Sustained massive beam (3 seconds total) + character shake + flickering fried outline
+        int fryLoopHandle = SoundManager.PlayLoop(SfxId.DeathLaserFry, null, 0.85f);
         outerRenderer.color = new Color(1f, 0.22f, 0.1f, 0.92f);
         coreRenderer.color = new Color(1f, 0.98f, 0.9f, 1f);
 
@@ -236,6 +239,8 @@ public static class DeathLaserEffect
 
         if (target != null)
             target.position = hitPos;
+
+        SoundManager.StopLoop(fryLoopHandle);
 
         if (root != null)
             Object.Destroy(root);

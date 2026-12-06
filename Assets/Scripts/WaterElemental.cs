@@ -51,6 +51,7 @@ public class WaterElemental : MonoBehaviour
     bool isDeadCorpse;
     Vector2 lastVelocity;
     float nextBumpBleedTime;
+    float nextSplashSfxTime;
 
     Mesh softbodyMesh;
     Vector3[] restVertices;
@@ -216,6 +217,13 @@ public class WaterElemental : MonoBehaviour
                 actionHandler.SpawnPixelBlood(corpseBumpBloodCount, 0.9f, contacts[0].point, sprayUpwards: true);
             }
         }
+
+        if (multiplier >= 1f && Time.time >= nextSplashSfxTime && collision.relativeVelocity.magnitude > 1.2f)
+        {
+            nextSplashSfxTime = Time.time + 0.2f;
+            float vol = Mathf.Clamp01(collision.relativeVelocity.magnitude / 8f) * 0.6f;
+            SoundManager.PlayAt(SfxId.WaterSplash, contacts[0].point, vol);
+        }
     }
 
     void HandleDeadHit(Vector2? hitPoint, Vector2 knockback)
@@ -241,6 +249,12 @@ public class WaterElemental : MonoBehaviour
             float falloff = 1f - (dist / (contactRadius * 1.2f));
             vertexVelocities[i] += pushDir * (contactPushStrength * 1.5f * falloff);
         }
+
+        if (Time.time >= nextSplashSfxTime)
+        {
+            nextSplashSfxTime = Time.time + 0.15f;
+            SoundManager.PlayAt(SfxId.WaterSplash, hitPoint ?? (Vector2)transform.position, 0.65f);
+        }
     }
 
     void HandleDamage(int amount, int remainingHealth)
@@ -249,11 +263,19 @@ public class WaterElemental : MonoBehaviour
         {
             monsterAnimator.TriggerDamage();
         }
+
+        if (remainingHealth > 0)
+        {
+            SoundManager.PlayAt(SfxId.EnemyHit, transform.position, 0.85f);
+            SoundManager.PlayAt(SfxId.WaterSplash, transform.position, 0.6f);
+        }
     }
 
     void HandleDeath()
     {
         isDeadCorpse = true;
+        SoundManager.PlayAt(SfxId.EnemyDeath, transform.position, 0.95f);
+        SoundManager.PlayAt(SfxId.WaterSplash, transform.position, 0.9f);
 
         if (monsterAnimator != null)
         {

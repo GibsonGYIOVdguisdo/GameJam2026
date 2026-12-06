@@ -89,6 +89,7 @@ public class CharacterActionHandler : MonoBehaviour
     float invulnerableUntil;
     float nextContactDamageTime;
     Vector2? lastHitPoint;
+    bool hasInitializedWeapons;
 
     void Awake()
     {
@@ -127,6 +128,7 @@ public class CharacterActionHandler : MonoBehaviour
         {
             UnequipWeapon();
         }
+        hasInitializedWeapons = true;
     }
 
     void OnDestroy()
@@ -278,6 +280,15 @@ public class CharacterActionHandler : MonoBehaviour
             return;
         }
 
+        if (GetComponent<PlayerController>() != null)
+        {
+            SoundManager.Play(SfxId.Hurt);
+        }
+        else
+        {
+            SoundManager.PlayAt(SfxId.EnemyHit, transform.position);
+        }
+
         if (spawnBloodOnDamage)
         {
             SpawnPixelBlood(damageBloodCount, 1f, hitPoint);
@@ -359,6 +370,15 @@ public class CharacterActionHandler : MonoBehaviour
         OnDeath?.Invoke();
         onDeathEvent?.Invoke();
 
+        if (GetComponent<PlayerController>() != null)
+        {
+            SoundManager.Play(SfxId.Death);
+        }
+        else
+        {
+            SoundManager.PlayAt(SfxId.EnemyDeath, transform.position);
+        }
+
         if (destroyOnDeath)
         {
             Destroy(gameObject, destroyDelay);
@@ -367,6 +387,7 @@ public class CharacterActionHandler : MonoBehaviour
 
     void SetCurrentWeapon(Weapon weapon)
     {
+        Weapon previousWeapon = CurrentWeapon;
         if (CurrentWeapon != null)
         {
             CurrentWeapon.OnVisualChanged -= HandleCurrentWeaponVisualChanged;
@@ -380,6 +401,11 @@ public class CharacterActionHandler : MonoBehaviour
 
         UpdateWeaponVisual(weapon);
         OnWeaponChanged?.Invoke(weapon);
+
+        if (hasInitializedWeapons && weapon != null && weapon != previousWeapon && GetComponent<PlayerController>() != null)
+        {
+            SoundManager.Play(SfxId.WeaponPickup, 0.5f, 1.1f);
+        }
     }
 
     void HandleCurrentWeaponVisualChanged()

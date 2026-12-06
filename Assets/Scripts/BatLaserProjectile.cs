@@ -50,6 +50,7 @@ public class BatLaserProjectile : MonoBehaviour
         if (other == null || other.isTrigger) return;
         if (owner != null && other.transform.IsChildOf(owner.transform)) return;
 
+        SoundManager.PlayAt(SfxId.FireImpact, transform.position, 0.7f);
         Destroy(gameObject);
     }
 }

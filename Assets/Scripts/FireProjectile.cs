@@ -21,6 +21,7 @@ public class FireProjectile : MonoBehaviour
     private SpriteRenderer sr;
     private Vector3 initialScale;
     private readonly HashSet<CharacterActionHandler> hitTargets = new HashSet<CharacterActionHandler>();
+    private static float nextImpactSfxTime;
 
     public void Initialize(
         CharacterActionHandler attacker,
@@ -86,6 +87,7 @@ public class FireProjectile : MonoBehaviour
             ExplosiveBarrel barrel = hit.collider.GetComponentInParent<ExplosiveBarrel>();
             if (barrel != null)
             {
+                PlayThrottledFireImpact(hit.point, 0.7f);
                 barrel.Ignite();
                 Destroy(gameObject);
                 return;
@@ -103,6 +105,7 @@ public class FireProjectile : MonoBehaviour
                         hitTargets.Add(target);
                         float dirX = Mathf.Abs(velocity.x) > 0.01f ? Mathf.Sign(velocity.x) : 1f;
                         Vector2 hitKnockback = new Vector2(dirX * knockback.x, knockback.y);
+                        PlayThrottledFireImpact(hit.point, 0.8f);
                         target.Damage(damage, hitKnockback, hit.point);
                         Destroy(gameObject);
                         return;
@@ -115,6 +118,7 @@ public class FireProjectile : MonoBehaviour
                 // Stop on solid world geometry
                 if (hit.collider.GetComponentInParent<CharacterActionHandler>() == null)
                 {
+                    PlayThrottledFireImpact(hit.point, 0.45f);
                     Destroy(gameObject);
                     return;
                 }
@@ -125,6 +129,15 @@ public class FireProjectile : MonoBehaviour
         velocity *= Mathf.Max(0f, 1f - 1.8f * Time.deltaTime);
         velocity.y += 1.2f * Time.deltaTime;
         transform.position = currentPos + step;
+    }
+
+    private static void PlayThrottledFireImpact(Vector2 point, float volume)
+    {
+        if (Time.time >= nextImpactSfxTime || nextImpactSfxTime - Time.time > 1f)
+        {
+            nextImpactSfxTime = Time.time + 0.06f;
+            SoundManager.PlayAt(SfxId.FireImpact, point, volume);
+        }
     }
 
     private void UpdateVisual(float t)

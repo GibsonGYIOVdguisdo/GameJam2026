@@ -31,9 +31,19 @@ public class Weapon : ScriptableObject
 
     public virtual void ExecuteAttack(CharacterActionHandler attacker, Vector2 origin, float facingDir, LayerMask targetLayers)
     {
+        if (attacker != null && attacker.GetComponent<PlayerController>() != null)
+        {
+            SoundManager.Play(SfxId.PunchWhoosh, 0.85f);
+        }
+        else
+        {
+            SoundManager.PlayAt(SfxId.PunchWhoosh, origin, 0.7f);
+        }
+
         Collider2D[] hits = Physics2D.OverlapCircleAll(origin, radius, targetLayers);
         HashSet<CharacterActionHandler> damagedTargets = new HashSet<CharacterActionHandler>();
         Vector2 hitKnockback = new Vector2(facingDir * knockback.x, knockback.y);
+        bool hitAny = false;
 
         foreach (Collider2D hit in hits)
         {
@@ -46,6 +56,11 @@ public class Weapon : ScriptableObject
             damagedTargets.Add(target);
             Vector2 hitPoint = hit.ClosestPoint(origin);
             target.Damage(damage, hitKnockback, hitPoint);
+            if (!hitAny)
+            {
+                hitAny = true;
+                SoundManager.PlayAt(SfxId.PunchHit, hitPoint, 0.9f);
+            }
         }
     }
 

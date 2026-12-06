@@ -48,6 +48,15 @@ public class RangedWeapon : Weapon
             SpawnTrail(attacker, origin, endPoint);
         }
 
+        if (attacker != null && attacker.GetComponent<PlayerController>() != null)
+        {
+            SoundManager.Play(SfxId.BatLaser, 0.75f, 1.25f);
+        }
+        else
+        {
+            SoundManager.PlayAt(SfxId.BatLaser, origin, 0.7f, 1.25f);
+        }
+
         if (!closestHit.HasValue) return;
 
         Collider2D hitCol = closestHit.Value.collider;
@@ -60,6 +69,7 @@ public class RangedWeapon : Weapon
             float knockbackDir = Mathf.Abs(direction.x) > 0.01f ? Mathf.Sign(direction.x) : facingDir;
             Vector2 hitKnockback = new Vector2(knockbackDir * knockback.x, knockback.y);
             target.Damage(damage, hitKnockback, closestHit.Value.point);
+            SoundManager.PlayAt(SfxId.PunchHit, closestHit.Value.point, 0.7f, 1.15f);
         }
     }
 

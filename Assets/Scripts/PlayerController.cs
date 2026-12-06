@@ -47,6 +47,11 @@ public class PlayerController : MonoBehaviour
     float externalLaunchUntil;
     bool forceConstantUpward;
     float forcedUpwardSpeed;
+    float maxFallSpeedInAir;
+    float stepDistanceAccum;
+    float nextFootstepTime;
+    float climbDistanceAccum;
+    float nextClimbTickTime;
 
     bool IsOnLadder => ladderOverlapCount > 0;
 
@@ -81,6 +86,7 @@ public class PlayerController : MonoBehaviour
         {
             actionHandler.OnDeath -= HandleDeath;
         }
+        SoundManager.StopLoop(SfxId.DeathLaserFry);
         Time.timeScale = 1f;
     }
 
@@ -305,6 +311,21 @@ public class PlayerController : MonoBehaviour
                     Mathf.Clamp(climbHorizSpeed, -moveSpeed, moveSpeed),
                     climbInput * climbSpeed
                 );
+                if (Mathf.Abs(climbInput) > 0.01f)
+                {
+                    climbDistanceAccum += Mathf.Abs(climbInput) * climbSpeed * Time.fixedDeltaTime;
+                    if (climbDistanceAccum >= 0.9f && Time.time >= nextClimbTickTime)
+                    {
+                        climbDistanceAccum = 0f;
+                        nextClimbTickTime = Time.time + 0.16f;
+                        SoundManager.Play(SfxId.Climb, 0.65f);
+                    }
+                }
+                else
+                {
+                    climbDistanceAccum = 0f;
+                }
+                maxFallSpeedInAir = 0f;
                 wasGrounded = false;
                 return;
             }
@@ -360,6 +381,7 @@ public class PlayerController : MonoBehaviour
                             : new Vector2(slopeHit.normal.y, -slopeHit.normal.x) * newSpeed;
 
                         lastGroundedTime = Time.time;
+                        HandleLandingAndFootsteps(true, justJumped);
                         wasGrounded = true;
 
                         if (moveY != 0f && CanJump())
@@ -383,12 +405,49 @@ public class PlayerController : MonoBehaviour
             grounded = true;
         }
 
+        HandleLandingAndFootsteps(grounded, justJumped);
         wasGrounded = grounded;
 
         if (moveY != 0f && CanJump())
         {
             PerformJump();
             wasGrounded = false;
+        }
+    }
+
+    void HandleLandingAndFootsteps(bool grounded, bool justJumped)
+    {
+        if (grounded)
+        {
+            if (!wasGrounded && !justJumped && maxFallSpeedInAir > 1.5f)
+            {
+                float t = Mathf.InverseLerp(1.5f, 16f, maxFallSpeedInAir);
+                float landVol = Mathf.Clamp(0.25f + t * 0.75f, 0.25f, 1f);
+                float landPitch = Mathf.Lerp(1.1f, 0.88f, t);
+                SoundManager.Play(SfxId.Land, landVol, landPitch);
+            }
+            maxFallSpeedInAir = 0f;
+
+            float horizSpeed = Mathf.Abs(rb.linearVelocity.x);
+            if (Mathf.Abs(moveX) > 0.01f && horizSpeed > 0.5f)
+            {
+                stepDistanceAccum += horizSpeed * Time.fixedDeltaTime;
+                if (stepDistanceAccum >= 1.65f && Time.time >= nextFootstepTime)
+                {
+                    stepDistanceAccum = 0f;
+                    nextFootstepTime = Time.time + 0.18f;
+                    SoundManager.Play(SfxId.Footstep, 0.7f);
+                }
+            }
+            else
+            {
+                stepDistanceAccum = Mathf.Min(stepDistanceAccum, 0.8f);
+            }
+        }
+        else
+        {
+            maxFallSpeedInAir = Mathf.Max(maxFallSpeedInAir, -rb.linearVelocity.y);
+            stepDistanceAccum = 0.8f;
         }
     }
 
@@ -499,11 +558,13 @@ public class PlayerController : MonoBehaviour
     {
         nextJumpTime = Time.time + jumpCooldown;
         lastGroundedTime = float.NegativeInfinity;
+        maxFallSpeedInAir = 0f;
         if (rb.linearVelocity.y < 0f)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
         }
         rb.AddForce(Vector2.up * jumpForce);
+        SoundManager.Play(SfxId.Jump);
     }
 
     bool HasGroundWithin(float distance)
@@ -530,6 +591,7 @@ public class PlayerController : MonoBehaviour
     void StopClimbing()
     {
         isClimbing = false;
+        climbDistanceAccum = 0f;
         if (rb != null)
         {
             rb.gravityScale = defaultGravityScale;

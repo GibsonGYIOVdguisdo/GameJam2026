@@ -29,6 +29,7 @@ public class BatAI : MonoBehaviour
     private Transform playerTransform;
     private Collider2D playerCollider;
     private float nextFireTime;
+    private float nextFlapTime;
     private bool isDead;
 
     private static readonly int RunHash = Animator.StringToHash("Run");
@@ -52,19 +53,26 @@ public class BatAI : MonoBehaviour
     private void OnEnable()
     {
         if (actionHandler != null)
+        {
+            actionHandler.OnDamage += HandleDamage;
             actionHandler.OnDeath += HandleDeath;
+        }
     }
 
     private void OnDisable()
     {
         if (actionHandler != null)
+        {
+            actionHandler.OnDamage -= HandleDamage;
             actionHandler.OnDeath -= HandleDeath;
+        }
     }
 
     private void Start()
     {
         FindPlayer();
         nextFireTime = Time.time + fireInterval * 0.5f;
+        nextFlapTime = Time.time + Random.Range(0.15f, 0.7f);
     }
 
     private void FixedUpdate()
@@ -100,6 +108,13 @@ public class BatAI : MonoBehaviour
             SetVelocity(Vector2.zero, false);
         }
 
+        if (dist <= detectRange && Time.time >= nextFlapTime)
+        {
+            bool chasing = dist > stopDistance;
+            nextFlapTime = Time.time + (chasing ? Random.Range(0.42f, 0.58f) : Random.Range(0.75f, 1.05f));
+            SoundManager.PlayAt(SfxId.BatFlap, transform.position, chasing ? 0.65f : 0.45f, Random.Range(0.92f, 1.08f));
+        }
+
         if (dist <= shootRange && Time.time >= nextFireTime && laserPrefab != null)
         {
             nextFireTime = Time.time + fireInterval;
@@ -115,6 +130,13 @@ public class BatAI : MonoBehaviour
         Vector3 spawnPos = transform.position + (Vector3)muzzleOffset + (Vector3)(aimDirection * 0.4f);
         BatLaserProjectile bolt = Instantiate(laserPrefab, spawnPos, Quaternion.identity);
         bolt.Initialize(aimDirection, laserSpeed, gameObject, laserDamage);
+        SoundManager.PlayAt(SfxId.BatLaser, spawnPos, 0.85f);
+    }
+
+    private void HandleDamage(int amount, int remainingHealth)
+    {
+        if (isDead || remainingHealth <= 0) return;
+        SoundManager.PlayAt(SfxId.EnemyHit, transform.position, 0.85f);
     }
 
     private void HandleDeath()
@@ -127,6 +149,8 @@ public class BatAI : MonoBehaviour
 
         if (animator != null)
             animator.SetTrigger(DeathHash);
+
+        SoundManager.PlayAt(SfxId.EnemyDeath, transform.position, 0.95f);
     }
 
     private void SetVelocity(Vector2 velocity, bool moving)

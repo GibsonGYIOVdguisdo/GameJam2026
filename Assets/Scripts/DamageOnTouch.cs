@@ -6,6 +6,14 @@ public class DamageOnTouch : MonoBehaviour
     public bool playerOnly = false;
     [HideInInspector] public GameObject owner;
 
+    private float nextSfxTime;
+    private bool isLaserProjectile;
+
+    private void Awake()
+    {
+        isLaserProjectile = GetComponent<BatLaserProjectile>() != null;
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         TryDamage(collision);
@@ -26,6 +34,11 @@ public class DamageOnTouch : MonoBehaviour
         CharacterActionHandler collidedCharacter = collision.GetComponentInParent<CharacterActionHandler>();
         if (collidedCharacter != null)
         {
+            if (!isLaserProjectile && Time.time >= nextSfxTime)
+            {
+                nextSfxTime = Time.time + 0.15f;
+                SoundManager.PlayAt(SfxId.SpikeHit, transform.position, 0.8f);
+            }
             collidedCharacter.Damage(damage);
         }
     }

@@ -20,6 +20,30 @@ public class Campfire : MonoBehaviour
     private CharacterActionHandler playerActionHandler;
     private int restCount;
     private bool isResting;
+    private int crackleLoopHandle;
+
+    private void OnEnable()
+    {
+        if (crackleLoopHandle <= 0)
+            crackleLoopHandle = SoundManager.PlayLoop(SfxId.CampfireCrackle, transform.position, spatialBlend: 0.75f);
+    }
+
+    private void OnDisable()
+    {
+        StopCrackleLoop();
+    }
+
+    private void OnDestroy()
+    {
+        StopCrackleLoop();
+    }
+
+    private void StopCrackleLoop()
+    {
+        if (crackleLoopHandle <= 0) return;
+        SoundManager.StopLoop(crackleLoopHandle);
+        crackleLoopHandle = 0;
+    }
 
     private void Update()
     {
@@ -53,6 +77,7 @@ public class Campfire : MonoBehaviour
     private IEnumerator RestRoutine()
     {
         isResting = true;
+        SoundManager.Play(SfxId.CampfireHeal);
 
         GameObject fadeCanvasObj = new GameObject("CampfireFadeOverlay");
         Canvas canvas = fadeCanvasObj.AddComponent<Canvas>();

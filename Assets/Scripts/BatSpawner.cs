@@ -43,6 +43,7 @@ public class BatSpawner : MonoBehaviour
     {
         if (batPrefab == null) return;
 
+        bool spawnedAny = false;
         int count = Mathf.Max(1, batsPerSpawn);
         for (int n = 0; n < count; n++)
         {
@@ -54,7 +55,7 @@ public class BatSpawner : MonoBehaviour
                         spawnedBats.RemoveAt(i);
                 }
 
-                if (spawnedBats.Count >= maxAliveBats) return;
+                if (spawnedBats.Count >= maxAliveBats) break;
             }
 
             Vector2 jitter = count > 1 && spawnSpread > 0f
@@ -62,10 +63,16 @@ public class BatSpawner : MonoBehaviour
                 : Vector2.zero;
             Vector3 pos = transform.position + (Vector3)(spawnOffset + jitter);
             BatAI spawned = Instantiate(batPrefab, pos, Quaternion.identity);
+            spawnedAny = true;
             if (maxAliveBats > 0)
             {
                 spawnedBats.Add(spawned);
             }
+        }
+
+        if (spawnedAny)
+        {
+            SoundManager.PlayAt(SfxId.BatFlap, transform.position + (Vector3)spawnOffset, 0.55f, 0.9f);
         }
     }
 
