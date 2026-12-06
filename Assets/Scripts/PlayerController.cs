@@ -78,6 +78,11 @@ public class PlayerController : MonoBehaviour
         {
             actionHandler.OnDeath += HandleDeath;
         }
+
+        if (Application.isPlaying)
+        {
+            PlayerHUD.EnsureInstance(actionHandler);
+        }
     }
 
     void OnDisable()

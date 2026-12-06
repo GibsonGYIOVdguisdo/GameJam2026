@@ -33,3 +33,9 @@ MonoBehaviour:
   obstacleLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  showTrail: 1
+  trailStartColor: {r: 1, g: 0.9, b: 0.45, a: 0.25}
+  trailEndColor: {r: 1, g: 0.98, b: 0.8, a: 0.95}
+  trailWidth: 0.06
+  trailDuration: 0.12
+  trailSortingOrder: 20

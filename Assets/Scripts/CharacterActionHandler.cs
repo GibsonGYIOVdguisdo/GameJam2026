@@ -10,6 +10,7 @@ public class CharacterActionHandler : MonoBehaviour
     public int maxHealth = 3;
     public int health = 3;
     public float invulnerabilityDuration = 0.25f;
+    public bool isInvincible = false;
 
     [Header("Weapons")]
     public List<Weapon> weapons = new List<Weapon>();
@@ -252,7 +253,7 @@ public class CharacterActionHandler : MonoBehaviour
             return;
         }
 
-        if (amount <= 0 || Time.time < invulnerableUntil) return;
+        if (amount <= 0 || isInvincible || Time.time < invulnerableUntil) return;
 
         lastHitPoint = hitPoint;
         LastKnockback = knockback;
@@ -313,6 +314,8 @@ public class CharacterActionHandler : MonoBehaviour
             OnDeadHit?.Invoke(hitPoint, knockback);
             return;
         }
+
+        if (isInvincible) return;
 
         if (rb != null)
         {

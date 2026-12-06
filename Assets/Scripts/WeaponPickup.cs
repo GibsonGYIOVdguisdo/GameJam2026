@@ -28,14 +28,27 @@ public class WeaponPickup : MonoBehaviour
         }
         else
         {
+            bool isFire = weapon is FireWeapon;
             sr.sprite = WaterProjectile.GetSharedWaterSprite();
-            sr.color = new Color(0.25f, 0.82f, 1f, 1f);
+            sr.color = isFire
+                ? new Color(1f, 0.42f, 0.08f, 1f)
+                : new Color(0.25f, 0.82f, 1f, 1f);
             obj.transform.localScale = Vector3.one * 1.4f;
-        }
 
-        if (weapon.weaponSprite == null)
-        {
-            obj.AddComponent<WaterHandDrip>();
+            if (isFire)
+            {
+                GameObject auraObj = new GameObject("FirePickupAura");
+                auraObj.transform.SetParent(obj.transform, false);
+                FireBodyAura aura = auraObj.AddComponent<FireBodyAura>();
+                aura.emissionRate = 24f;
+                aura.particleSizeMin = 0.07f;
+                aura.particleSizeMax = 0.14f;
+                aura.sortingOrder = 12;
+            }
+            else
+            {
+                obj.AddComponent<WaterHandDrip>();
+            }
         }
 
         string labelText = !string.IsNullOrEmpty(displayName) ? displayName : weapon.weaponName;
