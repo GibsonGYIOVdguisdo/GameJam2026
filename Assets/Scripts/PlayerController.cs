@@ -1,7 +1,9 @@
 
+using System.Collections;
 using Unity.Hierarchy;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
@@ -11,6 +13,15 @@ public class PlayerController : MonoBehaviour
     public float airAcceleration = 15f;
     public float airDeceleration = 15f;
     public float jumpForce = 40f;
+    public float jumpGroundCheckDistance = 0.3f;
+    public float coyoteTime = 0.12f;
+    public float jumpCooldown = 0.15f;
+    public float maxStepHeight = 0.25f;
+    public float stepCheckDistance = 0.08f;
+    public float maxSlopeAngle = 45f;
+    public float slopeStickCheckDistance = 0.35f;
+    public float climbSpeed = 5f;
+    public float fallbackDeathDelay = 1f;
 
 
 
@@ -19,21 +30,107 @@ public class PlayerController : MonoBehaviour
 
     float moveX;
     float moveY;
+    float climbInput;
+    bool jumpFromLadderRequested;
 
     protected Rigidbody2D rb;
     protected CapsuleCollider2D col;
     protected CharacterActionHandler actionHandler;
+    protected SPUM_Prefabs spumPrefabs;
+    bool isResettingScene;
+    bool isClimbing;
+    int ladderOverlapCount;
+    float defaultGravityScale = 1f;
+    float nextJumpTime;
+    float lastGroundedTime = float.NegativeInfinity;
+    bool wasGrounded;
+
+    bool IsOnLadder => ladderOverlapCount > 0;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<CapsuleCollider2D>();
         actionHandler = GetComponent<CharacterActionHandler>();
+        spumPrefabs = GetComponent<SPUM_Prefabs>();
+        if (rb != null)
+        {
+            defaultGravityScale = rb.gravityScale;
+        }
 
         filter = new ContactFilter2D
         {
             useTriggers = false
         };
+    }
+
+    void OnEnable()
+    {
+        if (actionHandler != null)
+        {
+            actionHandler.OnDeath += HandleDeath;
+        }
+    }
+
+    void OnDisable()
+    {
+        if (actionHandler != null)
+        {
+            actionHandler.OnDeath -= HandleDeath;
+        }
+        Time.timeScale = 1f;
+    }
+
+    void HandleDeath()
+    {
+        StopClimbing();
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.gravityScale = 0f;
+            rb.bodyType = RigidbodyType2D.Kinematic;
+        }
+        if (isResettingScene) return;
+        isResettingScene = true;
+        StartCoroutine(ResetSceneAfterDeath());
+    }
+
+    IEnumerator ResetSceneAfterDeath()
+    {
+        float delay = GetDeathAnimationDuration();
+        yield return DeathLaserEffect.Play(transform, delay);
+
+        Time.timeScale = 1f;
+        ReloadActiveScene();
+    }
+
+    float GetDeathAnimationDuration()
+    {
+        if (spumPrefabs != null && spumPrefabs.DEATH_List != null && spumPrefabs.DEATH_List.Count > 0 && spumPrefabs.DEATH_List[0] != null)
+        {
+            return spumPrefabs.DEATH_List[0].length;
+        }
+
+        return fallbackDeathDelay;
+    }
+
+    void ReloadActiveScene()
+    {
+        Scene activeScene = SceneManager.GetActiveScene();
+        if (activeScene.buildIndex >= 0)
+        {
+            SceneManager.LoadScene(activeScene.buildIndex);
+            return;
+        }
+
+#if UNITY_EDITOR
+        UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(
+            activeScene.path,
+            new LoadSceneParameters(LoadSceneMode.Single)
+        );
+#else
+        SceneManager.LoadScene(activeScene.name);
+#endif
     }
     void Update()
     {
@@ -52,6 +149,9 @@ public class PlayerController : MonoBehaviour
         {
             moveX = 0f;
             moveY = 0f;
+            climbInput = 0f;
+            jumpFromLadderRequested = false;
+            StopClimbing();
             return;
         }
 
@@ -61,10 +161,25 @@ public class PlayerController : MonoBehaviour
         moveX = (kb.dKey.isPressed ? 1f : 0f)
               - (kb.aKey.isPressed ? 1f : 0f);
 
-        moveY = Mathf.Max(
-            kb.wKey.isPressed ? 1f : 0f,
-            kb.spaceKey.isPressed ? 1f : 0f
-        );
+        climbInput = (kb.wKey.isPressed || kb.upArrowKey.isPressed ? 1f : 0f)
+                   - (kb.sKey.isPressed || kb.downArrowKey.isPressed ? 1f : 0f);
+
+        if (IsOnLadder && Mathf.Abs(climbInput) > 0.01f)
+        {
+            isClimbing = true;
+        }
+
+        if (isClimbing && kb.spaceKey.wasPressedThisFrame)
+        {
+            jumpFromLadderRequested = true;
+        }
+
+        moveY = IsOnLadder
+            ? (isClimbing ? 0f : (kb.spaceKey.isPressed ? 1f : 0f))
+            : Mathf.Max(
+                kb.wKey.isPressed ? 1f : 0f,
+                kb.spaceKey.isPressed ? 1f : 0f
+            );
     }
 
     void HandleAttackInput()
@@ -87,8 +202,10 @@ public class PlayerController : MonoBehaviour
     
     void HandleMovement()
     {
-
-        bool grounded = this.IsGrounded();
+        bool justJumped = Time.time < nextJumpTime;
+        bool grounded = !justJumped && TryGetGroundHit(0.08f, out RaycastHit2D groundHit)
+            && Vector2.Angle(groundHit.normal, Vector2.up) <= maxSlopeAngle
+            && (rb.linearVelocity.y <= 0.1f || Vector2.Angle(groundHit.normal, Vector2.up) > 0.5f);
 
         float targetSpeed = moveX * moveSpeed;
 
@@ -96,32 +213,293 @@ public class PlayerController : MonoBehaviour
 
         if (moveX != 0f)
         {
-            rate = grounded ? acceleration : airAcceleration;
+            rate = (grounded || wasGrounded) ? acceleration : airAcceleration;
         }
         else
         {
-            rate = grounded ? deceleration : airDeceleration;
+            rate = (grounded || wasGrounded) ? deceleration : airDeceleration;
         }
 
-        if (IsPushingIntoWall())
+        if (isClimbing)
+        {
+            if (IsPushingIntoWall())
+            {
+                targetSpeed = 0f;
+            }
+
+            float climbHorizSpeed = Mathf.MoveTowards(
+                rb.linearVelocity.x,
+                targetSpeed,
+                rate * Time.fixedDeltaTime
+            );
+
+            if (!IsOnLadder)
+            {
+                StopClimbing();
+            }
+            else if (jumpFromLadderRequested)
+            {
+                jumpFromLadderRequested = false;
+                StopClimbing();
+                rb.linearVelocity = new Vector2(
+                    Mathf.Clamp(climbHorizSpeed, -moveSpeed, moveSpeed),
+                    0f
+                );
+                PerformJump();
+                wasGrounded = false;
+                return;
+            }
+            else if (grounded && climbInput < 0f)
+            {
+                StopClimbing();
+            }
+            else
+            {
+                rb.gravityScale = 0f;
+                rb.linearVelocity = new Vector2(
+                    Mathf.Clamp(climbHorizSpeed, -moveSpeed, moveSpeed),
+                    climbInput * climbSpeed
+                );
+                wasGrounded = false;
+                return;
+            }
+        }
+
+        bool steppedUp = false;
+        if (!justJumped && (grounded || wasGrounded) && Mathf.Abs(moveX) > 0.01f && rb.linearVelocity.y <= 0.1f)
+        {
+            steppedUp = TryStepUp(Mathf.Sign(moveX));
+            if (steppedUp)
+            {
+                grounded = true;
+            }
+        }
+
+        if (!steppedUp && IsPushingIntoWall())
         {
             targetSpeed = 0f;
         }
 
-        float newSpeed = Mathf.MoveTowards(
-            rb.linearVelocity.x,
-            targetSpeed,
-            rate * Time.fixedDeltaTime
+        float newSpeed = Mathf.Clamp(
+            Mathf.MoveTowards(rb.linearVelocity.x, targetSpeed, rate * Time.fixedDeltaTime),
+            -moveSpeed,
+            moveSpeed
         );
 
-        rb.linearVelocity = new Vector2(
-            Mathf.Clamp(newSpeed, -moveSpeed, moveSpeed),
-            rb.linearVelocity.y
-        );
-
-        if (moveY != 0f && grounded)
+        // Stick to slopes <= maxSlopeAngle when walking down (or moving/standing along a slope)
+        if (!justJumped && !steppedUp && (grounded || wasGrounded) && rb.linearVelocity.y <= 0.1f)
         {
-            rb.AddForce(Vector2.up * jumpForce);
+            if (TryGetGroundHit(slopeStickCheckDistance, out RaycastHit2D slopeHit))
+            {
+                float slopeAngle = Vector2.Angle(slopeHit.normal, Vector2.up);
+                bool validSlope = slopeAngle <= maxSlopeAngle;
+                bool walkingDownSlope = slopeAngle > 0.5f && (newSpeed * slopeHit.normal.x > 0f);
+                bool onSurface = slopeHit.distance <= 0.08f || (wasGrounded && walkingDownSlope);
+
+                if (validSlope && onSurface)
+                {
+                    grounded = true;
+                    if (walkingDownSlope && slopeHit.distance > 0.005f)
+                    {
+                        rb.position += Vector2.down * Mathf.Max(0f, slopeHit.distance - 0.002f);
+                    }
+
+                    if (slopeAngle > 0.5f)
+                    {
+                        rb.gravityScale = 0f;
+                        rb.linearVelocity = Mathf.Approximately(newSpeed, 0f)
+                            ? Vector2.zero
+                            : new Vector2(slopeHit.normal.y, -slopeHit.normal.x) * newSpeed;
+
+                        lastGroundedTime = Time.time;
+                        wasGrounded = true;
+
+                        if (moveY != 0f && CanJump())
+                        {
+                            PerformJump();
+                            wasGrounded = false;
+                        }
+                        return;
+                    }
+                }
+            }
+        }
+
+        rb.gravityScale = defaultGravityScale;
+        rb.linearVelocity = new Vector2(newSpeed, rb.linearVelocity.y);
+
+        if (!justJumped && rb.linearVelocity.y <= 0.1f && HasGroundWithin(0.08f))
+        {
+            lastGroundedTime = Time.time;
+            grounded = true;
+        }
+
+        wasGrounded = grounded;
+
+        if (moveY != 0f && CanJump())
+        {
+            PerformJump();
+            wasGrounded = false;
+        }
+    }
+
+    bool TryStepUp(float moveDir)
+    {
+        if (!HasWallHitInDirection(col.bounds.center, Vector2.right * moveDir, stepCheckDistance, out _))
+        {
+            return false;
+        }
+
+        Vector2 capCenter = col.bounds.center;
+        Vector2 capSize = new Vector2(col.bounds.size.x * 0.95f, col.bounds.size.y * 0.95f);
+
+        float availableUp = maxStepHeight;
+        int upCount = Physics2D.CapsuleCast(capCenter, capSize, col.direction, 0f, Vector2.up, filter, hits, maxStepHeight);
+        for (int i = 0; i < upCount; i++)
+        {
+            if (hits[i].collider == col) continue;
+            if (hits[i].distance < availableUp)
+            {
+                availableUp = hits[i].distance;
+            }
+        }
+
+        if (availableUp <= 0.02f) return false;
+
+        Vector2 liftedCenter = capCenter + Vector2.up * availableUp;
+        if (HasWallHitInDirection(liftedCenter, Vector2.right * moveDir, stepCheckDistance, out _))
+        {
+            return false;
+        }
+
+        Vector2 forwardLiftedCenter = liftedCenter + Vector2.right * (moveDir * stepCheckDistance);
+        int downCount = Physics2D.CapsuleCast(forwardLiftedCenter, capSize, col.direction, 0f, Vector2.down, filter, hits, availableUp);
+        float bestStepDelta = -1f;
+        for (int i = 0; i < downCount; i++)
+        {
+            if (hits[i].collider == col) continue;
+            if (hits[i].normal.y > 0.5f)
+            {
+                float delta = availableUp - hits[i].distance;
+                if (delta > 0.005f && delta <= maxStepHeight && delta > bestStepDelta)
+                {
+                    bestStepDelta = delta;
+                }
+            }
+        }
+
+        if (bestStepDelta <= 0f) return false;
+
+        rb.position += new Vector2(0f, bestStepDelta + 0.005f);
+        if (rb.linearVelocity.y < 0f)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+        }
+        return true;
+    }
+
+    bool HasWallHitInDirection(Vector2 origin, Vector2 dir, float distance, out RaycastHit2D wallHit)
+    {
+        Vector2 capSize = new Vector2(col.bounds.size.x * 0.95f, col.bounds.size.y * 0.95f);
+        int hitCount = Physics2D.CapsuleCast(origin, capSize, col.direction, 0f, dir, filter, hits, distance);
+        for (int i = 0; i < hitCount; i++)
+        {
+            if (hits[i].collider == col) continue;
+            if (hits[i].rigidbody != null && hits[i].rigidbody.bodyType == RigidbodyType2D.Dynamic) continue;
+            if (Mathf.Abs(hits[i].normal.x) > 0.5f && Vector2.Angle(hits[i].normal, Vector2.up) > maxSlopeAngle)
+            {
+                wallHit = hits[i];
+                return true;
+            }
+        }
+        wallHit = default;
+        return false;
+    }
+
+    bool TryGetGroundHit(float distance, out RaycastHit2D bestHit)
+    {
+        int hitCount = col.Cast(Vector2.down, filter, hits, distance);
+        bestHit = default;
+        float closest = float.MaxValue;
+        bool found = false;
+        for (int i = 0; i < hitCount; i++)
+        {
+            if (hits[i].normal.y > 0.5f && hits[i].distance < closest)
+            {
+                closest = hits[i].distance;
+                bestHit = hits[i];
+                found = true;
+            }
+        }
+        return found;
+    }
+
+    bool CanJump()
+    {
+        if (Time.time < nextJumpTime || rb.linearVelocity.y > 0.1f)
+        {
+            return false;
+        }
+
+        bool withinCoyoteTime = Time.time - lastGroundedTime <= coyoteTime;
+        return withinCoyoteTime || HasGroundWithin(jumpGroundCheckDistance);
+    }
+
+    void PerformJump()
+    {
+        nextJumpTime = Time.time + jumpCooldown;
+        lastGroundedTime = float.NegativeInfinity;
+        if (rb.linearVelocity.y < 0f)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+        }
+        rb.AddForce(Vector2.up * jumpForce);
+    }
+
+    bool HasGroundWithin(float distance)
+    {
+        int hitCount = col.Cast(Vector2.down, filter, hits, distance);
+        for (int i = 0; i < hitCount; i++)
+        {
+            if (hits[i].normal.y > 0.5f)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void StopClimbing()
+    {
+        isClimbing = false;
+        if (rb != null)
+        {
+            rb.gravityScale = defaultGravityScale;
+        }
+    }
+
+    static bool IsLadderCollider(Collider2D other)
+    {
+        return other.GetComponent<Ladder>() != null || other.CompareTag("Ladder");
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (IsLadderCollider(other))
+        {
+            ladderOverlapCount++;
+        }
+    }
+
+    void OnTriggerExit2D(Collider2D other)
+    {
+        if (IsLadderCollider(other))
+        {
+            ladderOverlapCount = Mathf.Max(0, ladderOverlapCount - 1);
+            if (ladderOverlapCount == 0)
+            {
+                StopClimbing();
+            }
         }
     }
 
@@ -138,7 +516,8 @@ public class PlayerController : MonoBehaviour
 
         for (int i = 0; i < hitCount; i++)
         {
-            if (Mathf.Abs(hits[i].normal.x) > 0.5f)
+            if (hits[i].rigidbody != null && hits[i].rigidbody.bodyType == RigidbodyType2D.Dynamic) continue;
+            if (Mathf.Abs(hits[i].normal.x) > 0.5f && Vector2.Angle(hits[i].normal, Vector2.up) > maxSlopeAngle)
             {
                 return true;
             }

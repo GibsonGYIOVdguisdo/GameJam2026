@@ -5287,7 +5287,7 @@ MonoBehaviour:
   health: 3
   invulnerabilityDuration: 0.25
   weapons:
-  - {fileID: 11400000, guid: 91d4f2a8c6e34b7085a2f1c9e7b3d602, type: 2}
+  - {fileID: 11400000, guid: e4c1a7b29f8d4e6a9c3b1d5f7a2e8c04, type: 2}
   startingWeaponIndex: 0
   weaponHandSlot: {fileID: 0}
   attackPoint: {fileID: 0}
