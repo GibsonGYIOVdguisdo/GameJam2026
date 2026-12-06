@@ -179,8 +179,7 @@ public class SPUM_Prefabs : MonoBehaviour
                 if(parameter.type == AnimatorControllerParameterType.Trigger)
                 {
                     bool isTrigger = parameter.name.ToUpper().Contains(StateStr.ToUpper());
-                    if(isTrigger){
-                         Debug.Log($"Parameter: {parameter.name}, Type: {parameter.type}");
+                    if(isTrigger){;
                         animator.SetTrigger(parameter.name);
                     }
                 }

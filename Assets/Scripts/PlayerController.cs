@@ -38,6 +38,7 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         UpdateMoveValuesFromKeyboard();
+        HandleWeaponSwitchInput();
         HandleAttackInput();
     }
 
@@ -65,6 +66,25 @@ public class PlayerController : MonoBehaviour
             kb.wKey.isPressed ? 1f : 0f,
             kb.spaceKey.isPressed ? 1f : 0f
         );
+    }
+
+    void HandleWeaponSwitchInput()
+    {
+        if (actionHandler == null || actionHandler.IsDead) return;
+        if (actionHandler.weapons == null || actionHandler.weapons.Count <= 1) return;
+
+        var mouse = Mouse.current;
+        if (mouse == null) return;
+
+        float scrollY = mouse.scroll.ReadValue().y;
+        if (scrollY > 0.01f)
+        {
+            actionHandler.NextWeapon();
+        }
+        else if (scrollY < -0.01f)
+        {
+            actionHandler.PreviousWeapon();
+        }
     }
 
     void HandleAttackInput()
@@ -138,6 +158,11 @@ public class PlayerController : MonoBehaviour
 
         for (int i = 0; i < hitCount; i++)
         {
+            if (hits[i].rigidbody != null && hits[i].rigidbody.bodyType == RigidbodyType2D.Dynamic)
+            {
+                continue;
+            }
+
             if (Mathf.Abs(hits[i].normal.x) > 0.5f)
             {
                 return true;

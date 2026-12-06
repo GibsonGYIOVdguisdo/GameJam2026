@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1e7b4d92a8f45309c6e1a3b7d2f8044, type: 3}
+  m_Name: Water
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileWeapon
+  weaponName: Water
+  weaponSprite: {fileID: 0}
+  weaponPrefab: {fileID: 1000000000000000001, guid: e7c2b9a41d6f40839b2e5a1c7d8f3022, type: 3}
+  autoFitVisualSize: 0
+  targetVisualSize: 0.7
+  visualPositionOffset: {x: 0, y: 0, z: 0}
+  visualRotationOffset: 0
+  visualScale: {x: 1, y: 1, z: 1}
+  sortingOrderOffset: 0
+  animationState: 2
+  animationIndex: 0
+  damage: 0
+  cooldown: 0.3
+  allowAutofire: 1
+  radius: 0.75
+  offset: {x: 0.75, y: 0.5}
+  knockback: {x: 3.5, y: 1.5}
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 10
+  projectileGravity: 12
+  projectileLifetime: 2.5
+  projectileRadius: 0.14
+  projectileColor: {r: 0.25, g: 0.78, b: 1, a: 1}
+  dripWhileTraveling: 1
+  dripPixelSize: 0.05
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295

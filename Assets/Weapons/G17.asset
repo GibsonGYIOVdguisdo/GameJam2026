@@ -28,7 +28,7 @@ MonoBehaviour:
   allowAutofire: 1
   radius: 0.75
   offset: {x: 0.75, y: 0.5}
-  knockback: {x: 4, y: 2}
+  knockback: {x: 2.5, y: 1.2}
   range: 15
   obstacleLayers:
     serializedVersion: 2
