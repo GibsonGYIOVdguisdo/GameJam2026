@@ -97,6 +97,7 @@ public class FireElementalBoss : MonoBehaviour
 
     private int lastAttackType = -1;
     private int consecutiveSameAttackCount;
+    private int fireAuraLoopHandle;
 
     private void Awake()
     {
@@ -136,10 +137,31 @@ public class FireElementalBoss : MonoBehaviour
 
     private void OnDisable()
     {
+        StopFireAuraLoop();
         if (actionHandler != null)
         {
             actionHandler.OnDamage -= HandleDamage;
             actionHandler.OnDeath -= HandleDeath;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        StopFireAuraLoop();
+    }
+
+    private void StartFireAuraLoop()
+    {
+        if (fireAuraLoopHandle > 0 || isExploding) return;
+        fireAuraLoopHandle = SoundManager.PlayLoop(SfxId.CampfireCrackle, transform.position, 0.42f, 0.85f, 0.72f, 3f, 24f);
+    }
+
+    private void StopFireAuraLoop()
+    {
+        if (fireAuraLoopHandle > 0)
+        {
+            SoundManager.StopLoop(fireAuraLoopHandle);
+            fireAuraLoopHandle = 0;
         }
     }
 
@@ -163,6 +185,8 @@ public class FireElementalBoss : MonoBehaviour
 
         if (!isExploding && (actionHandler == null || !actionHandler.IsDead))
         {
+            StartFireAuraLoop();
+            SoundManager.Play(SfxId.BossRoar, 0.90f, 0.95f);
             attackLoopCoroutine = StartCoroutine(AttackLoopRoutine());
         }
     }
@@ -171,6 +195,11 @@ public class FireElementalBoss : MonoBehaviour
     {
         if (isExploding) return;
         if (actionHandler != null && actionHandler.IsDead) return;
+
+        if (fireAuraLoopHandle > 0)
+        {
+            SoundManager.SetLoopPosition(fireAuraLoopHandle, transform.position);
+        }
 
         if (player == null)
         {
@@ -385,8 +414,21 @@ public class FireElementalBoss : MonoBehaviour
             }
         }
 
+        if (fireAuraLoopHandle > 0)
+        {
+            SoundManager.SetLoopVolume(fireAuraLoopHandle, travelActive ? 0.85f : 0.42f);
+        }
+
         if (changed && spawnBurst)
         {
+            SoundManager.PlayAt(
+                travelActive ? SfxId.FireBurst : SfxId.FireImpact,
+                transform.position,
+                travelActive ? 0.95f : 0.85f,
+                travelActive ? 0.82f : 0.90f,
+                0.6f
+            );
+
             Vector3 center = bodyCollider != null ? bodyCollider.bounds.center : transform.position;
             for (int i = 0; i < 10; i++)
             {
@@ -582,6 +624,8 @@ public class FireElementalBoss : MonoBehaviour
             monsterAnimator.TriggerAttack();
         }
 
+        SoundManager.PlayAt(SfxId.BossRoar, transform.position, 0.48f, 1.18f, 0.65f);
+
         // Wait briefly into the attack animation windup before igniting the ground telegraph
         yield return new WaitForSeconds(0.18f);
 
@@ -668,6 +712,9 @@ public class FireElementalBoss : MonoBehaviour
 
         if (actionHandler == null || !actionHandler.IsDead)
         {
+            SoundManager.PlayAt(SfxId.EnemyHit, transform.position, 0.85f, 0.78f, 0.55f);
+            SoundManager.PlayAt(SfxId.FireImpact, transform.position, 0.55f, 1.12f, 0.6f);
+
             if (monsterAnimator != null && !isFireballTravel)
             {
                 monsterAnimator.TriggerDamage();
@@ -702,6 +749,10 @@ public class FireElementalBoss : MonoBehaviour
     {
         if (isExploding) return;
         isExploding = true;
+
+        StopFireAuraLoop();
+        SoundManager.Play(SfxId.BossRoar, 0.95f, 0.82f);
+        SoundManager.Play(SfxId.DeathLaserCharge, 0.78f, 0.95f);
 
         if (attackLoopCoroutine != null)
         {
@@ -772,6 +823,7 @@ public class FireElementalBoss : MonoBehaviour
         Vector3 startPos = transform.position;
         float elapsed = 0f;
         float nextSparkTime = 0f;
+        float nextSparkSfxTime = 0f;
 
         while (elapsed < deathBuildupDuration)
         {
@@ -802,6 +854,11 @@ public class FireElementalBoss : MonoBehaviour
             if (elapsed >= nextSparkTime)
             {
                 nextSparkTime = elapsed + 0.045f;
+                if (elapsed >= nextSparkSfxTime)
+                {
+                    nextSparkSfxTime = elapsed + 0.14f;
+                    SoundManager.PlayAt(SfxId.FireImpact, transform.position, 0.55f, Mathf.Lerp(0.95f, 1.45f, p), 0.5f);
+                }
                 SpawnExplosionParticle(
                     transform.position + new Vector3(Random.Range(-0.7f, 0.7f), Random.Range(-0.5f, 0.9f), 0f),
                     Random.insideUnitCircle * Random.Range(2.5f, 5.5f),
@@ -816,6 +873,7 @@ public class FireElementalBoss : MonoBehaviour
         }
 
         Vector3 explosionCenter = bodyCollider != null ? bodyCollider.bounds.center : startPos + Vector3.up * 0.4f;
+        SoundManager.Play(SfxId.BossDeathExplosion, 1f, 1f);
         SpawnBossExplosionVFX(explosionCenter);
 
         Camera cam = Camera.main;
@@ -837,6 +895,7 @@ public class FireElementalBoss : MonoBehaviour
                 0f
             );
             WeaponPickup.Spawn(dropWeapon, dropPos, autoEquipDrop, dropDisplayName);
+            SoundManager.Play(SfxId.ChestOpen, 0.85f, 1.08f);
         }
 
         Destroy(gameObject);

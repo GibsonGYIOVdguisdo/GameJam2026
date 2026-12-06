@@ -30,6 +30,7 @@ public class FireGroundHazard : MonoBehaviour
     float phaseElapsed;
     float nextDamageTime;
     bool isExtinguishing;
+    int burnLoopHandle;
 
     SpriteRenderer groundGlowSr;
     SpriteRenderer groundEdgeSr;
@@ -56,6 +57,8 @@ public class FireGroundHazard : MonoBehaviour
         BuildVisuals();
         currentPhase = Phase.Telegraph;
         phaseElapsed = 0f;
+
+        SoundManager.PlayAt(SfxId.GroundFireTelegraph, transform.position, 0.85f, 1f, 0.6f);
     }
 
     public void ExtinguishEarly()
@@ -64,6 +67,7 @@ public class FireGroundHazard : MonoBehaviour
         isExtinguishing = true;
         currentPhase = Phase.Fading;
         phaseElapsed = 0f;
+        StopBurnLoop();
 
         if (telegraphEmbers != null)
         {
@@ -119,6 +123,25 @@ public class FireGroundHazard : MonoBehaviour
         }
     }
 
+    void OnDisable()
+    {
+        StopBurnLoop();
+    }
+
+    void OnDestroy()
+    {
+        StopBurnLoop();
+    }
+
+    void StopBurnLoop()
+    {
+        if (burnLoopHandle > 0)
+        {
+            SoundManager.StopLoop(burnLoopHandle);
+            burnLoopHandle = 0;
+        }
+    }
+
     void Ignite()
     {
         currentPhase = Phase.Burning;
@@ -132,6 +155,10 @@ public class FireGroundHazard : MonoBehaviour
         {
             flameParticles.Play();
         }
+
+        SoundManager.PlayAt(SfxId.GroundFireErupt, transform.position, 0.95f, 1f, 0.55f);
+        StopBurnLoop();
+        burnLoopHandle = SoundManager.PlayLoop(SfxId.CampfireCrackle, transform.position, 0.72f, 0.82f, 0.7f, 3f, 22f);
     }
 
     void UpdateBurning()
@@ -177,6 +204,7 @@ public class FireGroundHazard : MonoBehaviour
             float dirX = player.transform.position.x >= transform.position.x ? 1f : -1f;
             Vector2 hitKnockback = new Vector2(dirX * knockback.x, knockback.y);
             playerHandler.Damage(damage, hitKnockback, player.transform.position);
+            SoundManager.PlayAt(SfxId.FireImpact, player.transform.position, 0.9f, Random.Range(0.92f, 1.06f), 0.5f);
             nextDamageTime = Time.time + damageTickInterval;
             break;
         }

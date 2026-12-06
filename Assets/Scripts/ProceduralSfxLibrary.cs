@@ -57,7 +57,15 @@ public enum SfxId
     Explosion,
     VictoryFanfare,
     BalloonBoing,
-    BalloonPop
+    BalloonPop,
+
+    // Fire Elemental Boss
+    BossRoar,
+    BossFireballLaunch,
+    BossFireballHit,
+    GroundFireTelegraph,
+    GroundFireErupt,
+    BossDeathExplosion
 }
 
 /// <summary>
@@ -163,6 +171,14 @@ public static class ProceduralSfxLibrary
             SfxId.VictoryFanfare => GenVictoryFanfare(),
             SfxId.BalloonBoing => GenBalloonBoing(),
             SfxId.BalloonPop => GenBalloonPop(),
+
+            // Fire Elemental Boss
+            SfxId.BossRoar => GenBossRoar(),
+            SfxId.BossFireballLaunch => GenBossFireballLaunch(),
+            SfxId.BossFireballHit => GenBossFireballHit(),
+            SfxId.GroundFireTelegraph => GenGroundFireTelegraph(),
+            SfxId.GroundFireErupt => GenGroundFireErupt(),
+            SfxId.BossDeathExplosion => GenBossDeathExplosion(),
             _ => GenDialogBlip()
         };
 
@@ -1320,6 +1336,201 @@ public static class ProceduralSfxLibrary
             buf[i] = snap + burst;
         }
         NormalizeAndSaturate(buf, 0.86f, 1.5f);
+        return buf;
+    }
+
+    // -------------------------------------------------------------------------
+    // Fire Elemental Boss SFX
+    // -------------------------------------------------------------------------
+
+    private static float[] GenBossRoar()
+    {
+        float dur = 1.05f;
+        float[] buf = Alloc(dur);
+        var rng = new System.Random(601);
+        float subPhase = 0f;
+        float growlPhase = 0f;
+        float modPhase = 0f;
+        float lp = 0f;
+
+        for (int i = 0; i < buf.Length; i++)
+        {
+            float t = (float)i / SampleRate;
+            float u = t / dur;
+
+            modPhase += Mathf.Lerp(32f, 18f, u) / SampleRate;
+            float fm = Sine(modPhase) * 28f;
+
+            subPhase += Mathf.Lerp(95f, 46f, Mathf.Pow(u, 0.7f)) / SampleRate;
+            growlPhase += (Mathf.Lerp(118f, 64f, u) + fm) / SampleRate;
+
+            float sub = Sine(subPhase) * 0.65f;
+            float growl = (Saw(growlPhase) * 0.45f + SoftSquare(growlPhase * 0.5f, 2.2f) * 0.35f);
+
+            float fireCutoff = Mathf.Lerp(420f, 1750f, Mathf.Sin(u * Mathf.PI * 0.85f));
+            lp += LowPassCoeff(fireCutoff) * (NextWhite(rng) - lp);
+            float fireNoise = lp * 1.15f;
+
+            float crackle = rng.NextDouble() < 0.004 ? NextWhite(rng) * 0.45f : 0f;
+            float env = Adsr(t, dur, 0.04f, 0.22f, 0.68f, 0.35f);
+            buf[i] = (sub + growl * 0.6f + fireNoise + crackle) * env;
+        }
+        NormalizeAndSaturate(buf, 0.90f, 1.45f);
+        return buf;
+    }
+
+    private static float[] GenBossFireballLaunch()
+    {
+        float dur = 0.36f;
+        float[] buf = Alloc(dur);
+        var rng = new System.Random(602);
+        float punchPhase = 0f;
+        float lp = 0f;
+
+        for (int i = 0; i < buf.Length; i++)
+        {
+            float t = (float)i / SampleRate;
+            float u = t / dur;
+
+            punchPhase += Mathf.Lerp(230f, 54f, Mathf.Pow(u, 0.45f)) / SampleRate;
+            float thump = Sine(punchPhase) * ExpDecay(t, 12f) * 0.85f;
+
+            float cutoff = Mathf.Lerp(400f, 2200f, Mathf.Sin(Mathf.Min(1f, u * 1.3f) * Mathf.PI * 0.7f));
+            lp += LowPassCoeff(cutoff) * (NextWhite(rng) - lp);
+            float whoosh = lp * ExpDecay(t, 5.2f) * 1.15f;
+
+            float env = Adsr(t, dur, 0.004f, 0.08f, 0.42f, 0.12f);
+            buf[i] = (thump + whoosh) * env;
+        }
+        NormalizeAndSaturate(buf, 0.88f, 1.4f);
+        return buf;
+    }
+
+    private static float[] GenBossFireballHit()
+    {
+        float dur = 0.48f;
+        float[] buf = Alloc(dur);
+        var rng = new System.Random(603);
+        float subPhase = 0f;
+        float midPhase = 0f;
+        float lp = 0f;
+
+        for (int i = 0; i < buf.Length; i++)
+        {
+            float t = (float)i / SampleRate;
+            float u = t / dur;
+
+            subPhase += Mathf.Lerp(148f, 32f, Mathf.Pow(u, 0.4f)) / SampleRate;
+            midPhase += Mathf.Lerp(290f, 75f, u) / SampleRate;
+            float punch = (Sine(subPhase) * 0.95f + Triangle(midPhase) * 0.35f) * ExpDecay(t, 10.5f);
+
+            float cutoff = Mathf.Lerp(2800f, 380f, Mathf.Pow(u, 0.6f));
+            lp += LowPassCoeff(cutoff) * (NextWhite(rng) - lp);
+            float blast = lp * ExpDecay(t, 6.2f) * 1.2f;
+
+            float sizzle = NextWhite(rng) * ExpDecay(t, 14f) * 0.3f;
+            float env = Adsr(t, dur, 0.002f, 0.08f, 0.38f, 0.16f);
+            buf[i] = (punch + blast + sizzle) * env;
+        }
+        NormalizeAndSaturate(buf, 0.90f, 1.55f);
+        return buf;
+    }
+
+    private static float[] GenGroundFireTelegraph()
+    {
+        float dur = 0.85f;
+        float[] buf = Alloc(dur);
+        var rng = new System.Random(604);
+        float tonePhase = 0f;
+        float subPhase = 0f;
+        float lp = 0f;
+
+        for (int i = 0; i < buf.Length; i++)
+        {
+            float t = (float)i / SampleRate;
+            float u = t / dur;
+
+            float pulse = 0.65f + 0.35f * Sine(t * Mathf.Lerp(5f, 16f, u));
+            subPhase += Mathf.Lerp(62f, 128f, u * u) / SampleRate;
+            tonePhase += Mathf.Lerp(220f, 440f, u) / SampleRate;
+
+            float omen = (Sine(subPhase) * 0.55f + Triangle(tonePhase) * 0.25f) * pulse;
+
+            float cutoff = Mathf.Lerp(260f, 1950f, u * u);
+            lp += LowPassCoeff(cutoff) * (NextWhite(rng) - lp);
+            float hiss = lp * (0.35f + 0.65f * u);
+
+            float env = Adsr(t, dur, 0.05f, 0.15f, 0.85f, 0.10f);
+            buf[i] = (omen + hiss) * env;
+        }
+        NormalizeAndSaturate(buf, 0.82f, 1.3f);
+        return buf;
+    }
+
+    private static float[] GenGroundFireErupt()
+    {
+        float dur = 0.62f;
+        float[] buf = Alloc(dur);
+        var rng = new System.Random(605);
+        float subPhase = 0f;
+        float lp = 0f;
+
+        for (int i = 0; i < buf.Length; i++)
+        {
+            float t = (float)i / SampleRate;
+            float u = t / dur;
+
+            subPhase += Mathf.Lerp(135f, 38f, Mathf.Pow(u, 0.42f)) / SampleRate;
+            float thump = Sine(subPhase) * ExpDecay(t, 8f) * 1.0f;
+
+            float cutoff = Mathf.Lerp(450f, 3000f, Mathf.Sin(Mathf.Min(1f, u * 1.4f) * Mathf.PI * 0.65f));
+            lp += LowPassCoeff(cutoff) * (NextWhite(rng) - lp);
+            float pillar = lp * ExpDecay(t, 3.8f) * 1.3f;
+
+            float crackle = rng.NextDouble() < 0.008 ? NextWhite(rng) * ExpDecay(t, 4f) * 0.7f : 0f;
+            float env = Adsr(t, dur, 0.004f, 0.10f, 0.55f, 0.20f);
+            buf[i] = (thump + pillar + crackle) * env;
+        }
+        NormalizeAndSaturate(buf, 0.92f, 1.55f);
+        return buf;
+    }
+
+    private static float[] GenBossDeathExplosion()
+    {
+        float dur = 1.75f;
+        float[] buf = Alloc(dur);
+        var rng = new System.Random(606);
+        float subPhase = 0f;
+        float blast2Phase = 0f;
+        float lp = 0f;
+
+        for (int i = 0; i < buf.Length; i++)
+        {
+            float t = (float)i / SampleRate;
+            float u = t / dur;
+
+            // Primary detonation boom
+            subPhase += Mathf.Lerp(125f, 24f, Mathf.Pow(u, 0.35f)) / SampleRate;
+            float boom1 = Sine(subPhase) * ExpDecay(t, 3.8f) * 1.15f;
+
+            // Secondary blast wave at t = 0.22s
+            float boom2 = 0f;
+            if (t >= 0.22f)
+            {
+                float t2 = t - 0.22f;
+                blast2Phase += Mathf.Lerp(150f, 28f, Mathf.Min(1f, t2 / 0.8f)) / SampleRate;
+                boom2 = (Sine(blast2Phase) + Saw(blast2Phase * 0.5f) * 0.25f) * ExpDecay(t2, 3.2f) * 0.95f;
+            }
+
+            float cutoff = Mathf.Lerp(3200f, 240f, Mathf.Pow(u, 0.45f));
+            lp += LowPassCoeff(cutoff) * (NextWhite(rng) - lp);
+            float inferno = lp * ExpDecay(t, 2.4f) * 1.35f;
+
+            float debris = rng.NextDouble() < 0.006 ? NextWhite(rng) * ExpDecay(t, 2.2f) * 0.65f : 0f;
+            float env = Adsr(t, dur, 0.003f, 0.25f, 0.50f, 0.45f);
+            buf[i] = (boom1 + boom2 + inferno + debris) * env;
+        }
+        NormalizeAndSaturate(buf, 0.95f, 1.65f);
         return buf;
     }
 }

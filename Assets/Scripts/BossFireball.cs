@@ -64,6 +64,8 @@ public class BossFireball : MonoBehaviour
         coreSr.sortingOrder = 23;
 
         SetupTrail();
+
+        SoundManager.PlayAt(SfxId.BossFireballLaunch, transform.position, 0.85f, Random.Range(0.95f, 1.08f), 0.65f);
     }
 
     void Update()
@@ -213,7 +215,12 @@ public class BossFireball : MonoBehaviour
 
         if (spawnBurst)
         {
+            SoundManager.PlayAt(SfxId.BossFireballHit, impactPoint, 0.90f, Random.Range(0.92f, 1.08f), 0.65f);
             SpawnImpactBurst(impactPoint);
+        }
+        else
+        {
+            SoundManager.PlayAt(SfxId.FireBurst, impactPoint, 0.28f, 1.15f, 0.7f);
         }
 
         Destroy(gameObject);

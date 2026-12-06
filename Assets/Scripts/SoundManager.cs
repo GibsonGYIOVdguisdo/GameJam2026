@@ -237,6 +237,14 @@ public class SoundManager : MonoBehaviour
         specs[SfxId.VictoryFanfare] = new SfxSpec(0.85f, 0.00f, 0.00f, 0.50f, 1);
         specs[SfxId.BalloonBoing] = new SfxSpec(0.45f, 0.06f, 0.12f, 0.05f, 4);
         specs[SfxId.BalloonPop] = new SfxSpec(0.65f, 0.06f, 0.12f, 0.04f, 4);
+
+        // Fire Elemental Boss
+        specs[SfxId.BossRoar] = new SfxSpec(0.88f, 0.03f, 0.05f, 0.25f, 2);
+        specs[SfxId.BossFireballLaunch] = new SfxSpec(0.68f, 0.04f, 0.08f, 0.06f, 4);
+        specs[SfxId.BossFireballHit] = new SfxSpec(0.75f, 0.05f, 0.08f, 0.05f, 4);
+        specs[SfxId.GroundFireTelegraph] = new SfxSpec(0.65f, 0.02f, 0.05f, 0.12f, 3);
+        specs[SfxId.GroundFireErupt] = new SfxSpec(0.82f, 0.04f, 0.06f, 0.08f, 3);
+        specs[SfxId.BossDeathExplosion] = new SfxSpec(0.95f, 0.00f, 0.02f, 0.50f, 1);
     }
 
     private SfxSpec GetSpec(SfxId id)
